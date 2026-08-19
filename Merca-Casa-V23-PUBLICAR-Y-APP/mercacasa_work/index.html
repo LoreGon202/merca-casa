@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merca Casa</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Merca Casa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4C9A6A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F4F7F3;
+    min-height: 100vh;
+    color: #223022;
+    padding-bottom: 40px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+
+  .top-banner {
+    position:relative;
+    background: linear-gradient(135deg, #4C9A6A 0%, #2F7A4F 100%);
+    padding: 22px 18px 46px;
+    border-radius: 0 0 28px 28px;
+    color: white;
+    cursor: pointer;
+  }
+  .top-banner h1 { font-size: 20px; padding-top:8px; font-weight: 700; margin: 0 0 2px; text-align: center; }
+  .top-banner p { font-size: 12px; margin: 0; text-align: center; color: #DCEFE2; }
+
+  .account-strip{max-width:480px;margin:8px auto 0;padding:0 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#56705d}
+.account-strip span{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 3px 10px rgba(31,92,58,.06)}
+.account-strip button{border:0;background:transparent;color:#2f7a4f;font-weight:800;font-size:11px;cursor:pointer}
+.tabs {
+    max-width: 480px;
+    margin: -30px auto 0;
+    padding: 0 14px;
+    position: relative;
+    display: flex;
+    gap: 6px;
+  }
+  .tab-btn {
+    flex: 1;
+    background: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8A968A;
+    box-shadow: 0 6px 16px rgba(31,92,58,0.12);
+    cursor: pointer;
+  }
+  .tab-btn.active { background: #1F5C3A; color: white; }
+
+  .content { padding: 22px 14px 0; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ---- Inicio ---- */
+  .home-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(31,92,58,0.08);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .home-card-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: white; flex-shrink: 0;
+  }
+  .home-card-title { font-size: 15px; font-weight: 700; margin: 0 0 2px; }
+  .home-card-sub { font-size: 12px; color: #8A968A; margin: 0; }
+  .home-stats { display: flex; gap: 10px; margin-bottom: 18px; }
+  .home-stat { flex: 1; background: #ffffff; border-radius: 14px; padding: 12px; text-align: center; box-shadow: 0 2px 10px rgba(31,92,58,0.06); }
+  .home-stat .n { font-size: 18px; font-weight: 700; color: #1F5C3A; }
+  .home-stat .l { font-size: 11px; color: #8A968A; }
+
+  .total-card {
+    background: #1F5C3A;
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .total-card .lbl { font-size: 12px; color: #BFE0CC; display:block; }
+  .total-card .val { font-size: 20px; font-weight: 700; color: #ffffff; }
+  .total-card .prog { font-size: 13px; font-weight: 600; color: #BFE0CC; }
+
+  .add-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(31,92,58,0.08);
+    margin-bottom: 22px;
+  }
+  .add-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: stretch; }
+  .add-row:last-child { margin-bottom: 0; }
+  input[type="text"], input[type="number"], input[type="date"], select {
+    border: 1.5px solid #E1E8DF;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    background: #FAFBF9;
+    color: #223022;
+    outline: none;
+    min-width: 0;
+  }
+  input[type="text"] { flex: 1; }
+  input[type="text"]:focus, select:focus { border-color: #4C9A6A; }
+  #qty-input { width: 56px; text-align: center; flex-shrink: 0; }
+  #price-input { width: 100px; text-align: center; }
+  select { flex: 1; }
+  .add-btn {
+    background: #2F7A4F;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 46px;
+    min-height: 44px;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .add-btn:active { transform: scale(0.95); }
+  .error-text { color: #C0392B; font-size: 12px; margin-top: 4px; display: none; }
+  .new-cat-row { display: none; gap: 8px; margin-bottom: 8px; }
+  .new-cat-row.show { display: flex; }
+
+  .cat-manage-link { font-size: 12px; color: #4C9A6A; font-weight: 600; text-align: right; display: block; margin-top: 6px; cursor: pointer; }
+
+  .cat-block { margin-bottom: 6px; }
+  .cat-title { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; }
+  .cat-title-icon { width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0; }
+  .cat-title-name { font-size: 15px; font-weight: 700; }
+  .cat-title-count { font-size: 12px; color: #8A968A; font-weight: 500; }
+  .cat-remove-x { border: none; background: transparent; color: #C3CBC1; font-size: 14px; cursor: pointer; margin-left: 4px; }
+
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .product-card { background: #ffffff; border-radius: 18px; padding: 14px 12px 12px; box-shadow: 0 2px 10px rgba(31,92,58,0.07); position: relative; }
+  .product-card.checked { opacity: 0.5; }
+  .product-check {
+    position: absolute; top: 10px; right: 10px; width: 22px; height: 22px;
+    border-radius: 50%; border: 2px solid #DCE6DA; background: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; cursor: pointer;
+  }
+  .product-check.on { background: #2F7A4F; border-color: #2F7A4F; }
+  .product-icon-circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; margin-bottom: 10px; }
+  .product-name { font-size: 14px; font-weight: 600; margin: 0 0 2px; padding-right: 20px; }
+  .product-name.checked { text-decoration: line-through; color: #9AA69A; }
+  .product-price { font-size: 13px; font-weight: 700; color: #1F5C3A; margin-bottom: 10px; }
+  .product-price.zero { color: #B7C2B5; font-weight: 500; }
+  .qty-row { display: flex; align-items: center; justify-content: space-between; background: #F4F7F3; border-radius: 10px; padding: 4px; }
+  .qty-btn-sm { width: 26px; height: 26px; border-radius: 7px; border: none; background: #ffffff; color: #2F7A4F; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .qty-val-sm { font-size: 13px; font-weight: 700; }
+  .del-link { display:block; width:100%; margin-top:6px; font-size:11px; color:#C3CBC1; background:none; border:none; cursor:pointer; }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: #8A968A; }
+  .empty-state i { font-size: 40px; color: #C7D4C4; margin-bottom: 10px; display: block; }
+  .empty-state p { font-size: 14px; margin: 0; }
+
+  .save-panel { background: #ffffff; border-radius: 16px; padding: 14px; box-shadow: 0 4px 14px rgba(31,92,58,0.08); margin-top: 16px; }
+  .save-panel-label { font-size: 12px; color: #8A968A; margin: 0 0 4px; }
+  .save-panel-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .save-panel-row input { flex: 1; }
+  .footer-row { display: flex; gap: 8px; }
+  .clear-btn, .save-btn { font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; border: none; justify-content: center; }
+  .clear-btn { background: #ffffff; border: 1.5px solid #F0D0D0; color: #C0392B; }
+  .save-btn { background: #1F5C3A; color: white; flex: 1; }
+
+  .filter-card { background: #ffffff; border-radius: 16px; padding: 12px; box-shadow: 0 4px 14px rgba(31,92,58,0.08); margin-bottom: 16px; }
+  .hist-stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .hist-stat { flex: 1; background: #ffffff; border-radius: 14px; padding: 12px; text-align: center; box-shadow: 0 2px 10px rgba(31,92,58,0.06); }
+  .hist-stat .n { font-size: 17px; font-weight: 700; color: #1F5C3A; }
+  .hist-stat .l { font-size: 11px; color: #8A968A; }
+  .period-row { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
+  .period-btn { flex: 1; background: #FAFBF9; border: 1.5px solid #E1E8DF; border-radius: 10px; padding: 7px 4px; font-size: 12px; font-weight: 600; color: #6B7D6B; cursor: pointer; white-space: nowrap; }
+  .period-btn.active { background: #2F7A4F; border-color: #2F7A4F; color: white; }
+  .filter-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .filter-row:last-child { margin-bottom: 0; }
+  .date-filter-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .date-filter-label { font-size:12px; color:#6B7D6B; white-space:nowrap; }
+  .date-filter-row input[type="date"] { flex:1; min-width:0; font-size:13px; padding:9px 10px; }
+  .filter-search-row { display:flex; gap:8px; align-items:stretch; }
+  .filter-search-row input { flex:1; min-width:0; }
+  .filter-accept-btn {
+    border:none; background:#2F7A4F; color:white; border-radius:10px;
+    padding:0 14px; font-size:12px; font-weight:700; cursor:pointer;
+    white-space:nowrap;
+  }
+  .filter-accept-btn:active { transform:scale(.97); }
+  .filter-hint { font-size:11px; color:#4C9A6A; margin:0 0 8px; line-height:1.35; }
+  .total-card-main { display:flex; align-items:center; gap:18px; min-width:0; }
+  .total-card-separator { width:1px; height:34px; background:rgba(255,255,255,.18); }
+  .total-card-active .val { font-size:18px; }
+
+  .filter-row select, .filter-row input { flex: 1; font-size: 13px; padding: 8px 10px; }
+
+  .list-card { background: #ffffff; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(31,92,58,0.07); }
+  .list-card-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .list-card-title { font-size: 14px; font-weight: 700; color: #1F5C3A; }
+  .list-card-date { font-size: 12px; color: #8A968A; }
+  .list-card-total { font-size: 15px; font-weight: 700; }
+  .list-card-body { display: none; margin-top: 10px; border-top: 1px solid #EEF2ED; padding-top: 10px; }
+  .list-card-body.open { display: block; }
+  .sub-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: #4A554A; }
+  .sub-row b { color: #223022; }
+  .list-del-btn { font-size: 12px; color: #C0392B; background: none; border: none; cursor: pointer; margin-top: 8px; }
+  .list-inactive-btn { font-size: 12px; color: #8A968A; background: none; border: none; cursor: pointer; margin-top: 8px; margin-left: 14px; }
+  .list-duplicate-btn { font-size: 12px; color: #2F7A4F; background: none; border: none; cursor: pointer; margin-top: 8px; margin-left: 14px; font-weight: 600; }
+  .list-card.inactive .list-card-title { text-decoration: line-through; color: #9AA69A; }
+  .list-card.inactive { opacity: 0.6; }
+  .cat-add-link { font-size: 12px; color: #4C9A6A; font-weight: 600; cursor: pointer; margin-left: auto; }
+  .cat-del-link { font-size: 12px; color: #C0392B; cursor: pointer; margin-left: 8px; }
+  .hist-cat-head { display: flex; align-items: center; }
+
+  /* ---- Herramientas de compras ---- */
+  .tools-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(31,92,58,.08);margin-top:14px}
+  .tools-title{font-size:15px;font-weight:700;color:#1F5C3A;margin:0 0 10px}
+  .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .tool-btn{border:1px solid #E7EEE7;background:#F8FAF7;border-radius:12px;padding:10px 8px;text-align:left;cursor:pointer;color:#334433;font-size:12px;font-weight:650}
+  .tool-btn i{color:#2F7A4F;margin-right:5px}.tool-btn small{display:block;color:#8A968A;font-weight:400;margin-top:3px;margin-left:22px}
+  .budget-box{background:#F2F8F3;border-radius:12px;padding:10px;margin-top:10px;font-size:12px}.budget-line{display:flex;justify-content:space-between;margin:4px 0}.budget-line b{color:#1F5C3A}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(20,35,25,.45);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:10px}.modal-backdrop.show{display:flex}
+  .app-modal{width:min(480px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 16px 16px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.modal-head h2{font-size:17px;margin:0;color:#1F5C3A}.modal-close{border:0;background:#EEF4EE;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:18px;color:#4A554A}
+  .tool-section{background:#F8FAF7;border-radius:14px;padding:12px;margin:9px 0}.tool-section h3{font-size:13px;margin:0 0 8px;color:#1F5C3A}.tool-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #E8EEE8;font-size:12px}.tool-row:last-child{border-bottom:0}.tool-muted{color:#8A968A;font-size:11px}.tool-input{width:100%;border:1px solid #DDE6DD;border-radius:10px;padding:9px;font-size:13px;margin:4px 0}.tool-primary{border:0;background:#2F7A4F;color:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}.tool-secondary{border:1px solid #DDE6DD;background:#fff;color:#335033;border-radius:10px;padding:9px 12px;cursor:pointer}
+  .quick-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(31,92,58,.08);margin:0 0 16px}.quick-title{font-size:14px;font-weight:800;color:#1F5C3A;margin:0 0 5px}.quick-sub{font-size:11px;color:#8A968A;margin:0 0 10px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quick-btn{border:1px solid #DDE6DD;background:#F7FAF7;color:#31553D;border-radius:10px;padding:9px 6px;font-size:11px;font-weight:750;cursor:pointer}.quick-btn.active{background:#2F7A4F;color:#fff;border-color:#2F7A4F}.quick-panel{margin-top:10px}.quick-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #EDF1ED;font-size:12px}.quick-item:last-child{border-bottom:0}.quick-add{border:0;background:#2F7A4F;color:#fff;border-radius:8px;padding:6px 9px;font-weight:800;cursor:pointer}.quick-empty{padding:10px;color:#7B887B;font-size:12px;background:#F8FAF7;border-radius:10px}.reminder-card{background:#F8FAF7;border:1px solid #E2EBE2;border-radius:12px;padding:10px;margin-top:10px}.reminder-card label{display:block;font-size:11px;color:#58705C;margin:5px 0 3px}.reminder-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.reminder-btn{border:0;background:#2F7A4F;color:#fff;border-radius:9px;padding:9px;font-weight:750;cursor:pointer;margin-top:8px;width:100%}.reminder-status{font-size:11px;color:#58705C;margin-top:7px}.shopping-select{width:100%;padding:9px;border:1px solid #DDE6DD;border-radius:10px;background:#fff;margin-bottom:9px}.shopping-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #E8EEE8;font-size:12px}.shopping-item.done{opacity:.55;text-decoration:line-through}.history-link-btn{border:1px solid #DDE6DD;background:#fff;color:#2F7A4F;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:750;cursor:pointer}.price-arrow.up{color:#C0392B}.price-arrow.down{color:#2F7A4F}
+
+  .shopping-item{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #E8EEE8}.shopping-item input{width:20px;height:20px}.shopping-item.done{text-decoration:line-through;color:#9AA69A}.shopping-total{font-size:20px;font-weight:800;color:#1F5C3A;text-align:center;padding:12px}
+
+/* ===== DISEÑO V9: moderno, cálido y pensado para móvil ===== */
+:root{--green:#1f6a43;--green2:#2f8558;--mint:#edf7ef;--cream:#f7faf6;--ink:#203126;--muted:#7d8b81;--line:#e2ebe3;--shadow:0 8px 24px rgba(31,92,58,.08)}
+body{background:linear-gradient(180deg,#f7faf6 0%,#f1f6f1 100%);color:var(--ink);padding-bottom:40px}
+.wrap{max-width:520px}
+.top-banner{padding:24px 20px 42px;border-radius:0 0 34px 34px;background:linear-gradient(145deg,#4b9b68 0%,#237047 100%);position:relative;overflow:hidden}
+.top-banner:after{content:'✦';position:absolute;right:24px;top:18px;font-size:46px;opacity:.12}.top-banner h1{font-size:24px;letter-spacing:-.5px}.top-banner p{font-size:13px}
+.tabs{margin:-24px auto 0;padding:0 18px;gap:8px}.tab-btn{padding:13px 6px;border-radius:17px;font-size:13px}.tab-btn.active{background:#1e6240}
+.content{padding:22px 18px 12px}.screen.active{animation:fadeIn .18s ease}@keyframes fadeIn{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+.welcome-row{display:flex;justify-content:space-between;align-items:flex-start;margin:4px 2px 18px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#4f8b64;margin-bottom:4px}.welcome-title{font-size:24px;letter-spacing:-.6px;margin:0 0 2px}.welcome-sub{font-size:13px;color:var(--muted);margin:0}.icon-circle-btn{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:13px;color:var(--green);box-shadow:0 5px 15px rgba(31,92,58,.06);font-size:18px}
+.hero-shopping-card{min-height:176px;background:linear-gradient(135deg,#23734a,#185a38);border-radius:24px;padding:20px;color:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 28px rgba(31,92,58,.17);margin-bottom:14px;overflow:hidden;position:relative}.hero-shopping-card:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;top:-55px;background:rgba(255,255,255,.06)}.hero-copy{position:relative;z-index:1}.hero-kicker{font-size:10px;font-weight:800;letter-spacing:.7px;color:#c9e7d2}.hero-copy h3{font-size:19px;margin:6px 0 5px}.hero-copy p{font-size:11px;color:#cde6d4;margin:0 0 2px}.hero-copy strong{font-size:28px;display:block;margin-bottom:11px}.hero-action{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#195c39;border-radius:11px;padding:9px 12px;font-size:11px;font-weight:800}.hero-basket{font-size:58px;opacity:.92;transform:rotate(-8deg);position:relative;z-index:1;margin-right:4px}
+.quick-home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}.home-quick{border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 5px;min-height:76px;color:#304336;box-shadow:0 4px 13px rgba(31,92,58,.05)}.home-quick span{display:block;font-size:21px;color:#2f8558;line-height:1;margin-bottom:6px}.home-quick b{display:block;font-size:11px}.home-quick small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.month-summary-card,.tools-card{background:#fff;border-radius:21px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-head b{font-size:15px}.section-head small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.section-head button{border:0;background:none;color:#39825a;font-size:11px;font-weight:800}.summary-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.summary-metrics>div{background:#f7faf7;border:1px solid #e9f0e9;border-radius:13px;padding:10px}.summary-metrics span{display:block;color:var(--muted);font-size:9px}.summary-metrics b{display:block;color:var(--green);font-size:16px;margin-top:3px}.favorite-product{display:flex;align-items:center;gap:9px;border-top:1px solid #edf2ed;margin-top:12px;padding-top:11px}.favorite-product .food-emoji{font-size:27px}.favorite-product small{display:block;color:var(--muted);font-size:9px}.favorite-product b{font-size:11px}.favorite-product i{margin-left:auto;color:#a6b3a8}
+.tools-card{padding:17px}.tools-head{margin-bottom:10px}.tools-grid{gap:8px}.tool-btn{display:flex;align-items:center;gap:8px;border:1px solid #e6eee6;background:#fbfcfb;border-radius:15px;padding:10px 9px;text-align:left;color:#304336;font-size:11px;font-weight:750;min-height:61px}.tool-btn>span:last-child{min-width:0}.tool-btn small{display:block;margin:3px 0 0;color:#8a968a;font-size:9px;font-weight:400;white-space:normal}.tool-icon{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}.tool-icon.green{background:#e2f2e6;color:#28734b}.tool-icon.blue{background:#e5effb;color:#3979b9}.tool-icon.gold{background:#fff2d8;color:#b27a13}.tool-icon.purple{background:#efe8fa;color:#7651a6}.tool-icon.wallet{background:#e3f0ea;color:#2b7550}.tool-icon.cart{background:#e2f2e7;color:#28744b}.tool-icon.repeat{background:#e5f2ee;color:#39816a}.tool-icon.search{background:#e8eef5;color:#466c94}.tool-icon.export{background:#edf0ed;color:#657368}.budget-box{border-radius:13px;background:#f0f8f2;padding:11px;margin-top:12px;font-size:10px}
+.total-card{border-radius:20px;padding:17px 18px;background:linear-gradient(135deg,#1f6a43,#185737);box-shadow:0 9px 22px rgba(31,92,58,.14)}.total-card .val{font-size:25px}.total-card .lbl{font-size:11px}.total-card .prog{font-size:11px}.add-card{border-radius:21px;box-shadow:var(--shadow);padding:15px}.quick-card{border-radius:21px;box-shadow:var(--shadow)}.quick-btn{border-radius:12px}.product-card{border-radius:17px}.save-panel{border-radius:20px;box-shadow:var(--shadow)}
+.filter-card{border-radius:20px;box-shadow:var(--shadow)}.hist-stat{border-radius:16px}.list-card{border-radius:18px;box-shadow:0 4px 14px rgba(31,92,58,.06)}
+.bottom-nav{display:none!important}
+.modal-backdrop{padding:12px}.app-modal{border-radius:24px 24px 17px 17px}
+@media(max-width:370px){.account-menu{right:8px;top:8px}.account-menu button{font-size:9px;padding:6px 7px}.top-banner h1{padding-top:34px}.hero-basket{font-size:46px}.quick-home-grid{gap:5px}.home-quick{padding-left:2px;padding-right:2px}.tool-btn{font-size:10px}.summary-metrics b{font-size:14px}}
+/* ===== V10: cuenta local y ajustes de uso ===== */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:linear-gradient(180deg,#f5faf5 0%,#edf5ee 100%)}
+.auth-card{width:min(460px,100%);background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 45px rgba(31,92,58,.12)}
+.auth-brand{text-align:center;margin-bottom:22px}.auth-brand .auth-icon{width:68px;height:68px;border-radius:22px;margin:0 auto 12px;background:linear-gradient(145deg,#4b9b68,#237047);display:flex;align-items:center;justify-content:center;color:#fff;font-size:31px}.auth-brand h2{margin:0;color:#1f6a43;font-size:24px}.auth-brand p{margin:6px 0 0;color:#7d8b81;font-size:12px}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f6f1;padding:5px;border-radius:13px;margin-bottom:16px}.auth-switch button{border:0;background:transparent;border-radius:10px;padding:10px;color:#7d8b81;font-weight:800;font-size:12px;cursor:pointer}.auth-switch button.active{background:#2f7a4f;color:#fff}.auth-form{display:none}.auth-form.active{display:block}.auth-card.recovery-only .auth-switch{display:none}.auth-card.recovery-only .auth-brand{margin-bottom:14px}.auth-label{display:block;font-size:11px;color:#526356;font-weight:700;margin:9px 0 5px}.auth-input{width:100%;border:1.5px solid #e1e8df;border-radius:12px;padding:11px 12px;font-size:14px;background:#fafbf9;outline:none}.auth-input:focus{border-color:#4c9a6a}.auth-primary{width:100%;border:0;background:#2f7a4f;color:#fff;border-radius:12px;padding:12px;font-weight:800;margin-top:14px;cursor:pointer}.auth-note{font-size:10px;line-height:1.4;color:#8a968a;background:#f7faf7;border-radius:12px;padding:10px;margin-top:12px}.auth-message{font-size:11px;min-height:16px;margin-top:9px;color:#c0392b}.auth-message.ok{color:#2f7a4f}.qty-entry{display:flex;align-items:center;border:1.5px solid #e1e8df;border-radius:12px;background:#fafbf9;overflow:hidden;flex-shrink:0}.qty-entry button{width:34px;height:44px;border:0;background:#fff;color:#2f7a4f;font-size:20px;font-weight:800;cursor:pointer}.qty-entry input{width:40px!important;border:0!important;border-left:1px solid #edf1eb!important;border-right:1px solid #edf1eb!important;border-radius:0!important;background:transparent!important;padding:10px 3px!important;text-align:center}.send-btn{background:#2f7a4f;color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0}.send-btn:active{transform:scale(.97)}
+
+
+/* ===== V11: acceso, recuperación y bienvenida ===== */
+/* ===== V12: acceso más claro + bienvenida ilustrada ===== */
+.inline-recovery{display:none;margin-top:12px;padding:13px;border:1px solid #dfeadf;border-radius:15px;background:#f7fbf7}
+.inline-recovery.show{display:block}
+.inline-recovery-title{font-size:12px;font-weight:900;color:#1f6a43}
+.inline-recovery-text{font-size:10px;line-height:1.4;color:#7d8b81;margin:4px 0 7px}
+.welcome-splash{background:linear-gradient(145deg,#eaf6ed 0%,#dff1e5 48%,#cde9d7 100%);color:#1f6a43}
+.welcome-splash-card{width:min(380px,88%);padding:24px 20px 28px;background:rgba(255,255,255,.94);border-radius:30px;box-shadow:0 22px 55px rgba(31,92,58,.18)}
+.welcome-splash h2{color:#1f6a43;font-size:27px;margin:4px 0 7px}
+.welcome-splash p{color:#718177;font-size:13px;margin:0}
+.welcome-illustration{height:205px;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#dff2e5,#f6fbf6);margin-bottom:16px}
+.welcome-illustration .sun{position:absolute;width:54px;height:54px;border-radius:50%;right:34px;top:24px;background:#f5c85b;box-shadow:0 0 0 10px rgba(245,200,91,.12)}
+.welcome-illustration .cloud{position:absolute;height:18px;background:#fff;border-radius:18px;opacity:.9}
+.welcome-illustration .cloud:before,.welcome-illustration .cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.welcome-illustration .cloud:before{width:26px;height:26px;left:10px;top:-11px}.welcome-illustration .cloud:after{width:20px;height:20px;left:30px;top:-7px}
+.cloud-a{width:66px;left:25px;top:42px}.cloud-b{width:58px;right:20px;top:82px;transform:scale(.8)}
+.home-shape{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:150px;height:115px}
+.home-shape .roof{position:absolute;left:7px;top:0;width:0;height:0;border-left:68px solid transparent;border-right:68px solid transparent;border-bottom:50px solid #2f8558}
+.home-shape .house{position:absolute;left:22px;top:39px;width:106px;height:68px;border-radius:5px 5px 12px 12px;background:#fff;box-shadow:0 7px 15px rgba(31,92,58,.12)}
+.home-shape .window{position:absolute;left:17px;top:18px;width:27px;height:23px;border-radius:5px;background:#cce9d5;border:3px solid #2f8558}
+.home-shape .door{position:absolute;right:17px;bottom:0;width:27px;height:42px;border-radius:8px 8px 0 0;background:#2f8558}
+.basket{position:absolute;left:calc(50% + 45px);bottom:17px;width:70px;height:57px;transform:rotate(6deg)}
+.basket-handle{position:absolute;left:10px;top:-14px;width:45px;height:30px;border:5px solid #236f48;border-bottom:0;border-radius:30px 30px 0 0}
+.basket-body{position:absolute;left:0;bottom:0;width:70px;height:42px;border-radius:8px 8px 15px 15px;background:#43a367;display:flex;align-items:center;justify-content:center;gap:2px;font-size:19px;box-shadow:0 6px 12px rgba(31,92,58,.18)}
+.spark{position:absolute;color:#f0bd43;font-size:18px}.spark-a{left:44px;bottom:40px}.spark-b{right:47px;top:102px}
+.welcome-loading{display:flex;justify-content:center;gap:5px;margin-top:16px}.welcome-loading span{width:6px;height:6px;border-radius:50%;background:#4a9b69;animation:pulse 1s infinite}.welcome-loading span:nth-child(2){animation-delay:.15s}.welcome-loading span:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,80%,100%{opacity:.35;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+.auth-actions{display:flex;gap:8px;align-items:center;margin-top:12px}.auth-secondary{border:1px solid #dfe8df;background:#fff;color:#2f7a4f;border-radius:12px;padding:11px 13px;font-weight:800;font-size:12px;cursor:pointer;flex:1}.auth-primary{flex:1}.recovery-link{display:block;text-align:center;margin-top:12px;border:0;background:none;color:#2f7a4f;font-size:11px;font-weight:800;cursor:pointer;width:100%}.recovery-panel{display:none}.recovery-panel.active{display:block}.auth-hidden{display:none!important}.auth-account-hint{font-size:10px;color:#7d8b81;background:#f7faf7;border-radius:12px;padding:9px;margin:10px 0}.welcome-splash{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:linear-gradient(145deg,#2f8558,#175a38);color:#fff;text-align:center}.welcome-splash.show{display:flex;animation:splashIn .22s ease}.welcome-splash-card{padding:28px 24px}.welcome-splash-icon{width:82px;height:82px;border-radius:26px;margin:0 auto 18px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:38px}.welcome-splash h2{font-size:27px;margin:0 0 8px}.welcome-splash p{font-size:14px;color:#d8eee0;margin:0}.brand-mark{display:inline-flex;width:28px;height:28px;border-radius:9px;align-items:center;justify-content:center;background:rgba(255,255,255,.18);font-size:18px;margin-right:6px;vertical-align:-4px}
+.account-menu{position:absolute;right:12px;top:10px;bottom:auto;display:flex;gap:6px}.account-menu button{border:0;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}.recovery-code-box{background:#f4faf5;border:1px solid #dcebdd;border-radius:14px;padding:11px;margin:8px 0 4px}.recovery-code-box-title{font-size:11px;font-weight:900;color:#1f6a43}.recovery-code-box-text{font-size:9px;line-height:1.4;color:#718177;margin-top:4px}.recovery-code{font-size:20px;letter-spacing:3px;font-weight:900;text-align:center;color:#1f6a43;background:#eef7f0;border-radius:12px;padding:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-icon"><span class="logo-house-cart">⌂</span></div>
+      <h2>Merca Casa</h2>
+      <p>Tus compras, tus listas y tu historial en un solo lugar.</p>
+    </div>
+    <div class="auth-switch">
+      <button id="auth-tab-register" class="active">Crear cuenta</button>
+      <button id="auth-tab-login">Iniciar sesión</button>
+    </div>
+    <form id="auth-register" class="auth-form active">
+      <label class="auth-label" for="reg-user">Nombre de usuario</label>
+      <input class="auth-input" id="reg-user" type="text" autocomplete="username" placeholder="Escribe tu nombre de usuario" minlength="2" required>
+      <label class="auth-label" for="reg-contact">Correo electrónico</label>
+      <input class="auth-input" id="reg-contact" type="email" autocomplete="email" placeholder="Tu correo electrónico" required>
+      <label class="auth-label" for="reg-pass">Contraseña</label>
+      <input class="auth-input" id="reg-pass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+      <label class="auth-label" for="reg-pass2">Confirmar contraseña</label>
+      <input class="auth-input" id="reg-pass2" type="password" autocomplete="new-password" placeholder="Repite la contraseña" minlength="6" required>
+      <button class="auth-primary" type="submit">Crear mi cuenta</button>
+      <div class="auth-message" id="reg-message"></div>
+    </form>
+    <form id="auth-login" class="auth-form">
+      <div id="login-account-hint" class="auth-account-hint" style="display:none"></div>
+      <label class="auth-label" for="login-user">Nombre de usuario o correo</label>
+      <input class="auth-input" id="login-user" type="text" autocomplete="username" placeholder="Tu usuario o correo" required>
+      <label class="auth-label" for="login-pass">Contraseña</label>
+      <input class="auth-input" id="login-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+      <button class="auth-primary" type="submit">Entrar</button>
+      <button type="button" class="recovery-link" id="forgot-password">¿Olvidaste tu contraseña?</button>
+      <div class="auth-message" id="login-message"></div>
+      <div class="auth-note">Puedes cerrar sesión y volver a entrar cuando quieras.</div>
+    </form>
+    <form id="auth-recovery" class="auth-form recovery-panel">
+      <h3 style="margin:0 0 4px;color:#1f6a43;font-size:18px">Recuperar contraseña</h3>
+      <p style="margin:0 0 14px;color:#7d8b81;font-size:11px;line-height:1.45">Genera un código de verificación aquí mismo. Escríbelo exactamente igual para confirmar y continuar.</p>
+      <label class="auth-label" for="recovery-user">Nombre de usuario</label>
+      <input class="auth-input" id="recovery-user" type="text" autocomplete="username" placeholder="Escribe tu nombre de usuario" required>
+      <div id="recovery-code-step">
+        <div class="recovery-code-box" style="margin-top:14px;text-align:center">
+          <div class="recovery-code-box-title">🔐 Tu código de verificación</div>
+          <div class="recovery-code-box-text">El código aparece aquí para que puedas copiarlo o escribirlo en el campo de confirmación.</div>
+          <div class="recovery-code" id="recovery-code-display" aria-label="Código de verificación"></div>
+          <button class="auth-primary" id="generate-recovery-code" type="button" style="margin-top:10px">Generar código de recuperación</button><button class="recovery-link" id="refresh-recovery-code" type="button">↻ Generar otro código</button>
+        </div>
+        <label class="auth-label" for="recovery-code">Confirma el código</label>
+        <input class="auth-input" id="recovery-code" type="text" inputmode="text" autocomplete="off" placeholder="Escribe el código que ves arriba" maxlength="8" required>
+        <button class="auth-primary" id="confirm-recovery-code" type="button">Confirmar código</button>
+      </div>
+      <div id="recovery-password-step" style="display:none">
+        <div class="auth-account-hint" id="recovery-confirmed-user"></div>
+        <label class="auth-label" for="recovery-pass">Nueva contraseña</label>
+        <input class="auth-input" id="recovery-pass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        <label class="auth-label" for="recovery-pass2">Repetir contraseña</label>
+        <input class="auth-input" id="recovery-pass2" type="password" autocomplete="new-password" placeholder="Repite la nueva contraseña" minlength="6" required>
+        <button class="auth-primary" type="submit">Guardar nueva contraseña</button>
+      </div>
+      <button type="button" class="recovery-link" id="back-to-login">Volver a iniciar sesión</button>
+      <div class="auth-message" id="recovery-message"></div>
+    </form>
+  </div>
+</div>
+
+<div id="welcome-splash" class="welcome-splash">
+  <div class="welcome-splash-card">
+    <div class="welcome-illustration" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="home-shape"><div class="roof"></div><div class="house"><div class="window"></div><div class="door"></div></div><div class="brand-house-badge">MC</div></div>
+      <div class="basket">
+        <div class="basket-handle"></div>
+        <div class="basket-body"><span>🍎</span><span>🥕</span><span>🥛</span></div>
+      </div>
+      <div class="spark spark-a">✦</div>
+      <div class="spark spark-b">✦</div>
+    </div>
+    <h2 id="splash-greeting">¡Buenas noches!</h2>
+    <p id="splash-name">Bienvenida a tu espacio de compras</p>
+    <div class="welcome-loading"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<div class="wrap" style="display:none;">
+  <div class="top-banner" id="banner-home">
+    <h1><span class="brand-mark" aria-hidden="true">⌂</span> Merca Casa</h1>
+    <p>Organiza tus compras por categoría</p>
+    <div class="account-menu">
+      <button id="account-user-btn" type="button"><i class="ti ti-user"></i> <span id="account-user-label">Cuenta</span></button>
+      <button id="logout-btn" type="button"><i class="ti ti-logout"></i> Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div class="account-strip" id="account-strip">
+    <span><i class="ti ti-user-circle"></i> Sesión activa: <b id="account-strip-name">Cuenta</b></span>
+    <button id="account-strip-logout" type="button">Cerrar sesión</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-inicio">Inicio</button>
+    <button class="tab-btn" id="tab-actual">Lista actual</button>
+    <button class="tab-btn" id="tab-historial">Historial</button>
+  </div>
+
+  <div class="content">
+
+    <!-- PANTALLA: INICIO -->
+    <div class="screen active" id="screen-inicio">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">TU COMPRA, MÁS FÁCIL</div>
+          <h2 class="welcome-title"><span id="greeting-text">¡Buenos días!</span> <span>👋</span></h2>
+          <p class="welcome-sub">¿Qué vamos a comprar hoy?</p>
+        </div>
+        <button class="icon-circle-btn" id="home-reminder-info" aria-label="Recordatorios"><i class="ti ti-bell"></i></button>
+      </div>
+
+      <div class="hero-shopping-card" id="home-go-actual">
+        <div class="hero-copy">
+          <span class="hero-kicker">🛒 LISTA ACTUAL</span>
+          <h3>Empieza tu próxima compra</h3>
+          <p><span id="home-quick-count">0 productos</span> · Total estimado</p>
+          <strong id="home-quick-total">$0</strong>
+          <span class="hero-action">Continuar comprando <i class="ti ti-arrow-right"></i></span>
+        </div>
+        <div class="hero-basket" aria-hidden="true">🛒</div>
+      </div>
+
+      <div class="quick-home-grid">
+        <button class="home-quick" id="home-quick-add"><span>＋</span><b>Agregar</b><small>producto</small></button>
+        <button class="home-quick" id="home-quick-fav"><span>★</span><b>Frecuentes</b><small>rápido</small></button>
+        <button class="home-quick" id="home-quick-repeat"><span>↻</span><b>Recurrentes</b><small>rápido</small></button>
+        <button class="home-quick" id="home-quick-buy"><span>🛒</span><b>Comprar</b><small>modo compra</small></button>
+      </div>
+
+      <div class="month-summary-card">
+        <div class="section-head"><div><b>Resumen del mes</b><small>Tu actividad de compras</small></div><button id="home-summary-link">Ver más</button></div>
+        <div class="summary-metrics">
+          <div><span>Listas guardadas</span><b id="home-stat-listas">0</b></div>
+          <div><span>Presupuesto</span><b id="home-budget-mini">—</b></div>
+          <div><span>Productos</span><b id="home-products-mini">0</b></div>
+        </div>
+        <div class="favorite-product"><span class="food-emoji">🥚</span><div><small>Tu compra más frecuente</small><b>Se irá llenando con tu historial</b></div><i class="ti ti-chevron-right"></i></div>
+      </div>
+
+      <div class="tools-card">
+        <div class="section-head tools-head"><div><b>Más herramientas</b><small>Todo lo que necesitas, sin complicarte</small></div></div>
+        <div class="tools-grid">
+          <button class="tool-btn" id="tool-resumen"><span class="tool-icon green"><i class="ti ti-chart-donut"></i></span><span>Resumen de gastos<small>Totales y categorías</small></span></button>
+          <button class="tool-btn" id="tool-comparar"><span class="tool-icon blue"><i class="ti ti-chart-line"></i></span><span>Comparar compras<small>Mes contra mes</small></span></button>
+          <button class="tool-btn" id="tool-frecuentes"><span class="tool-icon gold"><i class="ti ti-star"></i></span><span>Productos frecuentes<small>Agrega sin escribir</small></span></button>
+          <button class="tool-btn" id="tool-precios"><span class="tool-icon purple"><i class="ti ti-tag"></i></span><span>Historial de precios<small>Anterior y actual</small></span></button>
+          <button class="tool-btn" id="tool-presupuesto"><span class="tool-icon wallet"><i class="ti ti-wallet"></i></span><span>Presupuesto<small>Control mensual</small></span></button>
+          <button class="tool-btn" id="tool-comprando"><span class="tool-icon cart"><i class="ti ti-shopping-cart"></i></span><span>Modo comprando<small>Marca mientras compras</small></span></button>
+          <button class="tool-btn" id="tool-recurrentes"><span class="tool-icon repeat"><i class="ti ti-calendar-repeat"></i></span><span>Compras recurrentes<small>Lo que repites</small></span></button>
+          <button class="tool-btn" id="tool-buscar"><span class="tool-icon search"><i class="ti ti-search"></i></span><span>Buscar historial<small>Producto, fecha o categoría</small></span></button>
+          <button class="tool-btn" id="tool-exportar"><span class="tool-icon export"><i class="ti ti-download"></i></span><span>Exportar datos<small>CSV y copia JSON</small></span></button>
+        </div>
+        <div class="budget-box" id="home-budget-box"></div>
+      </div>
+    </div>
+
+    <!-- PANTALLA: LISTA ACTUAL -->
+    <div class="screen" id="screen-actual">
+      <div class="total-card">
+        <div><span class="lbl">Total estimado</span><span class="val" id="total-value">$0</span></div>
+        <span class="prog" id="progress-text">0/0 comprados</span>
+      </div>
+
+      <div class="add-card">
+        <div class="add-row">
+          <input id="item-input" type="text" placeholder="Ej: Tomates, Leche, Arroz..." />
+          <div class="qty-entry" aria-label="Cantidad">
+            <button type="button" id="qty-minus" aria-label="Disminuir cantidad">−</button>
+            <input id="qty-input" type="number" min="1" value="1" aria-label="Cantidad" />
+            <button type="button" id="qty-plus" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <button class="send-btn" id="add-btn" aria-label="Enviar producto a la lista">Enviar</button>
+        </div>
+        <div class="add-row">
+          <input id="price-input" type="number" min="0" step="100" placeholder="Precio aprox." aria-label="Precio aproximado" />
+          <select id="cat-select"></select>
+        </div>
+        <div class="new-cat-row" id="new-cat-row">
+          <input id="new-cat-input" type="text" placeholder="Nombre de la nueva categoría" />
+        </div>
+        <p class="error-text" id="error-text">Escribe un producto primero</p>
+        <span class="cat-manage-link" id="manage-cats-link">Administrar categorías</span>
+      </div>
+
+      <div class="quick-card">
+        <p class="quick-title">Agregar rápido</p>
+        <p class="quick-sub">Usa tu historial para no tener que escribir otra vez lo que compras normalmente.</p>
+        <div class="quick-grid">
+          <button class="quick-btn" id="quick-frecuentes">Productos frecuentes</button>
+          <button class="quick-btn" id="quick-recurrentes">Compras frecuentes</button>
+          <button class="quick-btn" id="quick-precios">Precios anteriores</button>
+        </div>
+        <div class="quick-panel" id="quick-panel"></div>
+      </div>
+
+      <div id="manage-cats-panel" style="display:none; margin-bottom:20px;"></div>
+
+      <div id="list-container"></div>
+
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <i class="ti ti-basket-off" aria-hidden="true"></i>
+        <p>Agrega tu primer producto para empezar tu lista.</p>
+      </div>
+
+      <div class="save-panel" id="save-panel" style="display:none;">
+        <p class="save-panel-label">Número de lista</p>
+        <div class="save-panel-row">
+          <input id="save-numero" type="text" />
+        </div>
+        <p class="save-panel-label">Fecha</p>
+        <div class="save-panel-row">
+          <input id="save-fecha" type="date" />
+        </div>
+        <div class="reminder-card">
+          <b style="font-size:12px;color:#1F5C3A;">🔔 Recordatorio de compra</b>
+          <label for="reminder-date">¿Qué día vas a mercar?</label>
+          <input id="reminder-date" type="date" class="tool-input" />
+          <div class="reminder-grid">
+            <div><label for="reminder-lead">Recordarme</label><select id="reminder-lead" class="tool-input"><option value="2">2 días antes</option><option value="1" selected>1 día antes</option><option value="0">El mismo día</option></select></div>
+            <div><label for="reminder-time">Hora</label><input id="reminder-time" type="time" class="tool-input" value="08:00" /></div>
+          </div>
+          <button id="reminder-btn" class="reminder-btn">Programar recordatorio</button>
+          <div id="reminder-status" class="reminder-status"></div>
+        </div>
+        <div class="footer-row">
+          <button class="save-btn" id="save-list-btn"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar esta lista</button>
+          <button class="clear-btn" id="clear-checked-btn" aria-label="Borrar marcados"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA: HISTORIAL -->
+    <div class="screen" id="screen-historial">
+      <div class="total-card">
+        <div class="total-card-main">
+          <div><span class="lbl" id="hist-total-label">Total histórico</span><span class="val" id="hist-total-value">$0</span></div>
+          <span class="total-card-separator"></span>
+          <div class="total-card-active"><span class="lbl">Total activas</span><span class="val" id="hist-total-active">$0</span></div>
+        </div>
+        <span class="prog" id="hist-count-value">0 listas</span>
+      </div>
+      <div class="hist-stats-row">
+        <div class="hist-stat"><div class="n" id="hist-stat-activas">0</div><div class="l">Listas activas</div></div>
+        <div class="hist-stat"><div class="n" id="hist-stat-periodo">$0</div><div class="l" id="hist-stat-periodo-label">Este mes</div></div>
+      </div>
+      <div class="filter-card">
+        <div class="period-row">
+          <button class="period-btn" data-period="dia">Día</button>
+          <button class="period-btn" data-period="semana">Semana</button>
+          <button class="period-btn active" data-period="mes">Mes</button>
+          <button class="period-btn" data-period="año">Año</button>
+          <button class="period-btn" data-period="todo">Todo</button>
+        </div>
+        <div class="date-filter-row">
+          <span class="date-filter-label">Seleccionar día</span>
+          <input id="filter-fecha" type="date" />
+        </div>
+        <p class="filter-hint" id="filter-hint">Se mostrará únicamente el día seleccionado.</p>
+        <div class="filter-search-row">
+          <input type="text" id="filter-numero" placeholder="Buscar # de lista" />
+          <button type="button" class="filter-accept-btn" id="filter-accept-btn">Aceptar</button>
+        </div>
+        <div class="filter-row" style="margin-top:8px;">
+          <select id="filter-categoria"><option value="">Todas las categorías</option></select>
+        </div>
+        <div class="filter-search-row" style="margin-top:8px;">
+          <input type="text" id="filter-producto" placeholder="Buscar producto" />
+          <button type="button" class="filter-accept-btn" id="filter-producto-btn">Buscar</button>
+        </div>
+      </div>
+      <div id="history-container"></div>
+      <div class="empty-state" id="history-empty" style="display:none;">
+        <i class="ti ti-history" aria-hidden="true"></i>
+        <p>Aún no tienes listas guardadas.</p>
+      </div>
+    </div>
+
+  </div>
+
+
+</div>
+
+<div class="modal-backdrop" id="tool-modal">
+  <div class="app-modal">
+    <div class="modal-head"><h2 id="tool-modal-title">Herramienta</h2><button class="modal-close" id="tool-modal-close">×</button></div>
+    <div id="tool-modal-content"></div>
+  </div>
+</div>
+
+<script>
+let items = [];
+let categories = {};
+let savedLists = [];
+
+
+// ---------- Cuenta local (V11) ----------
+const AUTH_KEY='mlm_accounts_v2', SESSION_KEY='mlm_session_v2', SESSION_TOKEN_KEY='mlm_session_token_v1', LEGACY_AUTH_KEY='mlm_account_v1', LEGACY_SESSION_KEY='mlm_session_v1';
+const LOCAL_PREVIEW = ['file:','content:',''].includes(location.protocol);
+const API_BASE = '';
+function isLocalPreview(){ return LOCAL_PREVIEW; }
+function getAccounts(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'[]')}catch(e){return []}}
+function saveAccounts(list){localStorage.setItem(AUTH_KEY,JSON.stringify(list))}
+function getSessionId(){return localStorage.getItem(SESSION_KEY)||''}
+function getAccount(){const id=getSessionId(); return getAccounts().find(a=>a.id===id)||null}
+function setSession(id,token=''){if(id)localStorage.setItem(SESSION_KEY,id);else localStorage.removeItem(SESSION_KEY);if(token)localStorage.setItem(SESSION_TOKEN_KEY,token);else if(!id)localStorage.removeItem(SESSION_TOKEN_KEY)}
+function hasSession(){return !!getAccount()}
+function normalize(v){return String(v||'').trim().toLowerCase()}
+function makeId(){return 'acc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function makeRecoveryCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let out='';for(let i=0;i<8;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
+function storageKey(base){const a=getAccount(); return base+'::'+(a?a.id:'guest')}
+async function hashPassword(value){
+  const text=String(value);
+  if(window.crypto?.subtle){const data=new TextEncoder().encode(text);const buf=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+  let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return 'fallback-'+(h>>>0).toString(16)
+}
+function showAuth(tab='login'){
+  document.getElementById('auth-screen').style.display='flex';
+  document.querySelector('.wrap').style.display='none';
+  ['auth-register','auth-login','auth-recovery'].forEach(id=>document.getElementById(id)?.classList.remove('active'));
+  ['auth-tab-register','auth-tab-login'].forEach(id=>document.getElementById(id)?.classList.remove('active'));
+  document.getElementById('inline-recovery')?.classList.remove('show');
+  document.querySelector('.auth-card')?.classList.toggle('recovery-only', tab==='recovery');
+  if(tab==='register'){
+    document.getElementById('auth-tab-register').classList.add('active');
+    document.getElementById('auth-register').classList.add('active');
+    // La pantalla de registro siempre se muestra limpia: nunca reutiliza
+    // datos de una cuenta existente ni conserva mensajes anteriores.
+    const registerForm=document.getElementById('auth-register');
+    if(registerForm){
+      registerForm.reset();
+      const regMsg=document.getElementById('reg-message');
+      if(regMsg){regMsg.textContent='';regMsg.className='auth-message';}
+    }
+  }else if(tab==='recovery'){
+    document.getElementById('auth-recovery').classList.add('active');
+    if(typeof resetRecoveryUI==='function') resetRecoveryUI();
+  }else{
+    document.getElementById('auth-tab-login').classList.add('active');
+    document.getElementById('auth-login').classList.add('active');
+  }
+  const acc=getAccount();
+  const hint=document.getElementById('login-account-hint');
+  if(hint){
+    hint.style.display=acc?'block':'none';
+    hint.textContent=acc?'Hay una sesión guardada en este dispositivo. Ingresa con tu usuario, correo o teléfono.':'';
+  }
+}
+function migrateLegacyDataToAccount(acc){
+  const oldAuth=localStorage.getItem(LEGACY_AUTH_KEY);
+  if(oldAuth && !localStorage.getItem(storageKey(K_ITEMS))){
+    [K_ITEMS,K_CATS,K_LISTS,BUDGET_KEY].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(k+'::'+acc.id,v)});
+  }
+}
+function showWelcomeSplash(){
+  const splash=document.getElementById('welcome-splash'); if(!splash)return;
+  const h=new Date().getHours();
+  const greeting=h>=5&&h<12?'¡Buenos días!':h>=12&&h<19?'¡Buenas tardes!':'¡Buenas noches!';
+  const messages=[
+    'Qué bueno tenerte de vuelta. Vamos a hacer tus compras más fáciles.',
+    'Un nuevo día, una compra más organizada. ¡Empecemos!',
+    'Tu hogar, tus compras y tu tranquilidad en un solo lugar.',
+    'Hoy también puedes comprar con más orden y sin olvidar nada.',
+    'Pequeños detalles hacen grandes compras. ¡Qué bueno verte!',
+    'Merca Casa está lista para ayudarte a comprar mejor.'
+  ];
+  const last=localStorage.getItem('mlm_last_welcome_v1')||'';
+  let pool=messages.filter(m=>m!==last);
+  const msg=pool[Math.floor(Math.random()*pool.length)];
+  localStorage.setItem('mlm_last_welcome_v1',msg);
+  document.getElementById('splash-greeting').textContent=greeting;
+  const a=getAccount();
+  document.getElementById('splash-name').textContent=(a?'Hola, '+a.user+'. ':'')+msg;
+  splash.classList.add('show');
+  setTimeout(()=>{splash.classList.remove('show');showApp(true)},2000);
+}
+function updateAccountMenu(){
+  const a=getAccount();
+  const el=document.getElementById('account-user-label');
+  if(el) el.textContent=a ? a.user : 'Cuenta'; const strip=document.getElementById('account-strip-name'); if(strip) strip.textContent=a?a.user:'Cuenta';
+}
+function showApp(skipSplash=false){
+  document.getElementById('auth-screen').style.display='none';
+  document.querySelector('.wrap').style.display='block';
+  updateAccountMenu();
+  updateGreeting();
+  if(!skipSplash)showWelcomeSplash();
+}
+async function apiJSON(){ throw new Error('Esta función ya no se utiliza.'); }
+
+function setLocalAccount(user,token=''){
+  const list=getAccounts();
+  const idx=list.findIndex(a=>a.id===user.id);
+  const stub={id:user.id,user:user.username,contact:user.email,createdAt:user.createdAt||new Date().toISOString(),passwordHash:user.passwordHash||list[idx]?.passwordHash||''};
+  if(idx>=0) list[idx]={...list[idx],...stub}; else list.push(stub);
+  saveAccounts(list); setSession(user.id,token||localStorage.getItem(SESSION_TOKEN_KEY)||'');
+}
+function getRecoveryCode(){return sessionStorage.getItem('merca_recovery_code')||''}
+function getRecoveryUser(){return sessionStorage.getItem('merca_recovery_user')||''}
+function resetRecoveryUI(){
+  const user=document.getElementById('recovery-user');
+  const codeInput=document.getElementById('recovery-code');
+  const display=document.getElementById('recovery-code-display');
+  const passwordStep=document.getElementById('recovery-password-step');
+  if(user) user.value=''; if(codeInput) codeInput.value='';
+  if(passwordStep) passwordStep.style.display='none';
+  sessionStorage.removeItem('merca_recovery_user'); sessionStorage.removeItem('merca_recovery_code');
+  if(display) display.textContent='--------';
+  ['recovery-pass','recovery-pass2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  const m=document.getElementById('recovery-message'); if(m){m.className='auth-message';m.textContent='';}
+}
+async function requestRecoveryCode(){
+  const username=document.getElementById('recovery-user').value.trim();
+  const msg=document.getElementById('recovery-message'),btn=document.getElementById('generate-recovery-code');
+  if(!username){msg.textContent='Escribe tu nombre de usuario.';return;}
+  btn.disabled=true; btn.textContent='Generando…'; msg.className='auth-message'; msg.textContent='';
+  try{
+    let data;
+    if(isLocalPreview()){
+      const acc=getAccounts().find(a=>normalize(a.user)===normalize(username));
+      if(!acc) throw new Error('No encontramos una cuenta con ese nombre de usuario en este dispositivo.');
+      data={userId:acc.id,code:makeRecoveryCode()};
+    }else{
+      const r=await fetch('/api/auth/recovery/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username})});
+      data=await r.json().catch(()=>({}));
+      if(!r.ok) throw new Error(data.error||'No fue posible generar el código.');
+    }
+    sessionStorage.setItem('merca_recovery_user',data.userId);
+    sessionStorage.setItem('merca_recovery_username',username);
+    sessionStorage.setItem('merca_recovery_code',data.code);
+    sessionStorage.setItem('merca_recovery_created',String(Date.now()));
+    sessionStorage.removeItem('merca_recovery_verified');
+    document.getElementById('recovery-code-display').textContent=data.code;
+    msg.className='auth-message ok'; msg.textContent='Código generado. Escríbelo exactamente igual en el campo de abajo.';
+  }catch(err){msg.textContent=err.message||'No fue posible generar el código.';}
+  finally{btn.disabled=false;btn.textContent='Generar código de recuperación';}
+}
+
+function refreshRecoveryCode(){requestRecoveryCode()}
+function confirmRecoveryCode(){
+  const username=document.getElementById('recovery-user').value.trim();
+  const entered=document.getElementById('recovery-code').value.trim();
+  const expected=getRecoveryCode();
+  const created=Number(sessionStorage.getItem('merca_recovery_created')||0);
+  const msg=document.getElementById('recovery-message');
+  msg.className='auth-message'; msg.textContent='';
+  if(!username){msg.textContent='Escribe tu nombre de usuario.';return;}
+  if(!expected){msg.textContent='Primero genera tu código de recuperación.';return;}
+  if(!created || Date.now()-created>10*60*1000){msg.textContent='El código ya venció. Genera uno nuevo.';return;}
+  if(entered.toUpperCase()!==expected.toUpperCase()){msg.textContent='El código no coincide. Revísalo y vuelve a intentarlo.';return;}
+  sessionStorage.setItem('merca_recovery_verified','1');
+  document.getElementById('recovery-code-step').style.display='none';
+  document.getElementById('recovery-password-step').style.display='block';
+  document.getElementById('recovery-confirmed-user').textContent='Código confirmado para: '+username;
+  msg.className='auth-message ok'; msg.textContent='Código correcto. Ahora crea tu nueva contraseña.';
+}
+
+function setupAuth(){
+  document.getElementById('auth-tab-register').addEventListener('click',()=>showAuth('register'));
+  document.getElementById('auth-tab-login').addEventListener('click',()=>showAuth('login'));
+  document.getElementById('forgot-password').addEventListener('click',()=>showAuth('recovery'));
+  document.getElementById('back-to-login').addEventListener('click',()=>showAuth('login'));
+  document.getElementById('generate-recovery-code').addEventListener('click',requestRecoveryCode);
+  document.getElementById('confirm-recovery-code').addEventListener('click',confirmRecoveryCode);
+  document.getElementById('refresh-recovery-code').addEventListener('click',refreshRecoveryCode);
+  document.getElementById('auth-register').addEventListener('submit',async e=>{
+    e.preventDefault();const msg=document.getElementById('reg-message');msg.className='auth-message';msg.textContent='';
+    const user=document.getElementById('reg-user').value.trim(),email=normalize(document.getElementById('reg-contact').value),p=document.getElementById('reg-pass').value,p2=document.getElementById('reg-pass2').value;
+    if(user.length<2){msg.textContent='El usuario debe tener al menos 2 caracteres.';return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Escribe un correo electrónico válido.';return}
+    if(p.length<6){msg.textContent='La contraseña debe tener al menos 6 caracteres.';return}
+    if(p!==p2){msg.textContent='Las contraseñas no coinciden.';return}
+    try{
+      let data;
+      const passwordHash=await hashPassword(p);
+      if(isLocalPreview()){
+        const accounts=getAccounts();
+        if(accounts.some(a=>normalize(a.user)===normalize(user))) throw new Error('Este nombre de usuario ya está registrado.');
+        if(accounts.some(a=>normalize(a.contact)===normalize(email))) throw new Error('Este correo ya está registrado.');
+        data={user:{id:makeId(),username:user,email,createdAt:new Date().toISOString(),passwordHash}};
+        setLocalAccount(data.user,'');
+      }else{
+        const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,email,password:p})});
+        data=await r.json().catch(()=>({}));
+        if(!r.ok) throw new Error(data.error||'No fue posible crear la cuenta.');
+        setLocalAccount(data.user,data.token);
+      }
+      updateAccountMenu(); msg.className='auth-message ok';msg.textContent='Cuenta creada correctamente. Entrando…';
+      setTimeout(async()=>{await loadAll();renderBudgetHome();checkReminders();showWelcomeSplash()},450);
+    }catch(err){msg.textContent=err.message||'No fue posible crear la cuenta.';}
+  });
+  document.getElementById('auth-login').addEventListener('submit',async e=>{
+    e.preventDefault();const msg=document.getElementById('login-message');msg.className='auth-message';msg.textContent='';
+    const who=normalize(document.getElementById('login-user').value),pass=document.getElementById('login-pass').value;
+    try{
+      let data;
+      if(isLocalPreview()){
+        const acc=getAccounts().find(a=>normalize(a.user)===who || normalize(a.contact)===who);
+        if(!acc || !acc.passwordHash || (await hashPassword(pass))!==acc.passwordHash) throw new Error('El usuario, correo o contraseña no son correctos.');
+        data={user:{id:acc.id,username:acc.user,email:acc.contact,createdAt:acc.createdAt,passwordHash:acc.passwordHash}};
+      }else{
+        const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:who,password:pass})});
+        data=await r.json().catch(()=>({}));
+        if(!r.ok) throw new Error(data.error||'El usuario, correo o contraseña no son correctos.');
+      }
+      setLocalAccount(data.user,data.token||'');await loadAll();renderBudgetHome();checkReminders();updateAccountMenu();showWelcomeSplash();
+    }catch(err){msg.textContent=err.message||'El usuario, correo o contraseña no son correctos.';}
+  });
+  document.getElementById('auth-recovery').addEventListener('submit',async e=>{
+    e.preventDefault();const msg=document.getElementById('recovery-message');msg.className='auth-message';msg.textContent='';
+    const username=sessionStorage.getItem('merca_recovery_username')||document.getElementById('recovery-user').value.trim();
+    const code=getRecoveryCode(),p=document.getElementById('recovery-pass').value,p2=document.getElementById('recovery-pass2').value;
+    if(sessionStorage.getItem('merca_recovery_verified')!=='1'){msg.textContent='Primero confirma el código.';return}
+    if(p.length<6){msg.textContent='La nueva contraseña debe tener al menos 6 caracteres.';return}
+    if(p!==p2){msg.textContent='Las contraseñas no coinciden.';return}
+    try{
+      let data;
+      if(isLocalPreview()){
+        const accounts=getAccounts();
+        const idx=accounts.findIndex(a=>normalize(a.user)===normalize(username));
+        if(idx<0) throw new Error('No encontramos esa cuenta en este dispositivo.');
+        accounts[idx].passwordHash=await hashPassword(p);
+        saveAccounts(accounts);
+        data={ok:true};
+      }else{
+        const r=await fetch('/api/auth/recovery/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,code,password:p})});
+        data=await r.json().catch(()=>({}));
+        if(!r.ok) throw new Error(data.error||'No fue posible restablecer la contraseña.');
+      }
+      sessionStorage.removeItem('merca_recovery_user');sessionStorage.removeItem('merca_recovery_username');sessionStorage.removeItem('merca_recovery_code');sessionStorage.removeItem('merca_recovery_created');sessionStorage.removeItem('merca_recovery_verified');
+      msg.className='auth-message ok';msg.textContent='Contraseña actualizada correctamente. Ya puedes iniciar sesión.';
+      setTimeout(()=>showAuth('login'),1000);
+    }catch(err){msg.textContent=err.message||'No fue posible restablecer la contraseña.';}
+  });
+  document.getElementById('logout-btn').addEventListener('click',()=>{if(!isLocalPreview()) fetch('/api/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+(localStorage.getItem(SESSION_TOKEN_KEY)||'')}}).catch(()=>{});setSession('');updateAccountMenu();showAuth('login');document.getElementById('login-user').value='';document.getElementById('login-pass').value=''});
+  document.getElementById('account-strip-logout')?.addEventListener('click',()=>{if(!isLocalPreview()) fetch('/api/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+(localStorage.getItem(SESSION_TOKEN_KEY)||'')}}).catch(()=>{});setSession('');showAuth('login');document.getElementById('login-user').value='';document.getElementById('login-pass').value='';});
+  document.getElementById('account-user-btn').addEventListener('click',()=>{const a=getAccount();if(a)alert('Cuenta: '+a.user+'\n'+a.contact)});
+  if(hasSession()){loadAll().then(()=>{renderBudgetHome();checkReminders();showApp(false)}).catch(()=>showAuth('login'))}else showAuth('login');
+}
+
+const K_ITEMS = 'mercado_active_items_v5';
+const K_CATS = 'mercado_categories_v5';
+const K_LISTS = 'mercado_saved_lists_v5';
+
+const DEFAULT_CATEGORIES = {
+  "Frutas":    { icon: "ti-apple",   color: "#E8734A" },
+  "Verduras":  { icon: "ti-carrot",  color: "#5FA83C" },
+  "Carnes":    { icon: "ti-meat",    color: "#C0392B" },
+  "Lácteos":   { icon: "ti-bottle",  color: "#3E82C9" },
+  "Abarrotes": { icon: "ti-basket",  color: "#D68A1F" },
+  "Farmacia":  { icon: "ti-first-aid-kit", color: "#E0507A" },
+  "Aseo":      { icon: "ti-droplet", color: "#3AA6A6" },
+  "Otros":     { icon: "ti-package", color: "#8A6FC9" }
+};
+const CUSTOM_PALETTE = ["#B5559B","#4C7BD9","#2E9E7A","#C77B2E","#6F7FD1","#D14E7A","#3E9E9E","#8F9E3E"];
+const CUSTOM_ICON = "ti-tag";
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+function todayStr() { return new Date().toISOString().slice(0,10); }
+
+async function apiData(method='GET', payload=null) {
+  if(isLocalPreview()){
+    if(method==='GET') return {ok:true,data:localSnapshot(),updatedAt:new Date().toISOString()};
+    if(method==='PUT'){
+      const d=payload||{};
+      localStorage.setItem(storageKey(K_ITEMS),JSON.stringify(Array.isArray(d.items)?d.items:[]));
+      localStorage.setItem(storageKey(K_CATS),JSON.stringify(d.categories&&typeof d.categories==='object'?d.categories:{}));
+      localStorage.setItem(storageKey(K_LISTS),JSON.stringify(Array.isArray(d.savedLists)?d.savedLists:[]));
+      localStorage.setItem(storageKey(BUDGET_KEY),String(Number(d.budget||0)));
+      return {ok:true,updatedAt:new Date().toISOString()};
+    }
+  }
+  const token=localStorage.getItem(SESSION_TOKEN_KEY)||'';
+  if(!token) throw new Error('No hay una sesión segura activa.');
+  const opts={method,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}};
+  if(payload!==null) opts.body=JSON.stringify(payload);
+  const r=await fetch('/api/data',opts);
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||'No fue posible guardar los datos.');
+  return data;
+}
+
+function localSnapshot(){
+  let budget=0; try{budget=Number(localStorage.getItem(storageKey(BUDGET_KEY))||0)}catch(e){}
+  return {items:items||[], categories:categories||{}, savedLists:savedLists||[], budget};
+}
+async function persistAll(){
+  try { await apiData('PUT', localSnapshot()); } catch(e) { console.warn('No se pudo sincronizar con la base de datos:',e.message); }
+}
+async function loadAll() {
+  const account=getAccount();
+  let remote=null;
+  if(account){
+    try { remote=await apiData('GET'); } catch(e) { console.warn('No se pudo cargar la base de datos:',e.message); }
+  }
+  if(remote && remote.data){
+    items=Array.isArray(remote.data.items)?remote.data.items:[];
+    const savedCats=remote.data.categories||{};
+    categories=Object.assign({},DEFAULT_CATEGORIES,savedCats);
+    savedLists=Array.isArray(remote.data.savedLists)?remote.data.savedLists:[];
+    localStorage.setItem(storageKey(K_ITEMS),JSON.stringify(items));
+    localStorage.setItem(storageKey(K_CATS),JSON.stringify(savedCats));
+    localStorage.setItem(storageKey(K_LISTS),JSON.stringify(savedLists));
+    localStorage.setItem(storageKey(BUDGET_KEY),String(Number(remote.data.budget||0)));
+  } else {
+    try { const rawCats=localStorage.getItem(storageKey(K_CATS)); categories=Object.assign({},DEFAULT_CATEGORIES,rawCats?JSON.parse(rawCats):{}); } catch(e){ categories=Object.assign({},DEFAULT_CATEGORIES); }
+    try { const r=localStorage.getItem(storageKey(K_ITEMS)); items=r?JSON.parse(r):[]; } catch(e){ items=[]; }
+    try { const r=localStorage.getItem(storageKey(K_LISTS)); savedLists=r?JSON.parse(r):[]; } catch(e){ savedLists=[]; }
+    await persistAll();
+  }
+  Object.keys(DEFAULT_CATEGORIES).forEach(cat=>{
+    if(!categories[cat]||typeof categories[cat]!=='object') categories[cat]=DEFAULT_CATEGORIES[cat];
+    if(!categories[cat].icon) categories[cat].icon=DEFAULT_CATEGORIES[cat].icon;
+    if(!categories[cat].color) categories[cat].color=DEFAULT_CATEGORIES[cat].color;
+  });
+  renderCatSelect(); renderFilterCatSelect(); render(); renderHistory(); renderHome();
+}
+
+function saveItems(){ localStorage.setItem(storageKey(K_ITEMS),JSON.stringify(items)); persistAll(); }
+function saveCategories(){ localStorage.setItem(storageKey(K_CATS),JSON.stringify(categories)); persistAll(); }
+function saveLists(){ localStorage.setItem(storageKey(K_LISTS),JSON.stringify(savedLists)); persistAll(); }
+
+function nextColor() {
+  const used = Object.keys(categories).length;
+  return CUSTOM_PALETTE[used % CUSTOM_PALETTE.length];
+}
+
+// ---------- Navegación ----------
+document.getElementById('tab-inicio').addEventListener('click', () => switchTab('inicio'));
+document.getElementById('tab-actual').addEventListener('click', () => switchTab('actual'));
+document.getElementById('tab-historial').addEventListener('click', () => switchTab('historial'));
+document.getElementById('banner-home').addEventListener('click', () => switchTab('inicio'));
+document.getElementById('home-go-actual').addEventListener('click', () => switchTab('actual'));
+document.getElementById('home-go-historial')?.addEventListener('click', () => switchTab('historial'));
+
+function switchTab(name) {
+  document.getElementById('tab-inicio').classList.toggle('active', name === 'inicio');
+  document.getElementById('tab-actual').classList.toggle('active', name === 'actual');
+  document.getElementById('tab-historial').classList.toggle('active', name === 'historial');
+  document.getElementById('screen-inicio').classList.toggle('active', name === 'inicio');
+  document.getElementById('screen-actual').classList.toggle('active', name === 'actual');
+  document.getElementById('screen-historial').classList.toggle('active', name === 'historial');
+  if (name === 'historial') renderHistory();
+  if (name === 'inicio') renderHome();
+}
+
+function updateGreeting(){
+  const el=document.getElementById('greeting-text'); if(!el)return;
+  const h=new Date().getHours();
+  const text=h>=5&&h<12?'¡Buenos días!':h>=12&&h<19?'¡Buenas tardes!':'¡Buenas noches!';
+  el.textContent=text;
+}
+function renderHome() {
+  updateGreeting();
+  document.getElementById('home-stat-listas').textContent = savedLists.length;
+  const miniBudget=document.getElementById('home-budget-mini');
+  const miniProducts=document.getElementById('home-products-mini');
+  const miniCount=document.getElementById('home-quick-count');
+  const miniTotal=document.getElementById('home-quick-total');
+  const currentTotal=items.reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0);
+  if(miniBudget) miniBudget.textContent=Number(localStorage.getItem(storageKey(BUDGET_KEY))||0)?fmt(Number(localStorage.getItem(storageKey(BUDGET_KEY)))):'—';
+  if(miniProducts) miniProducts.textContent=items.length;
+  if(miniCount) miniCount.textContent=items.length+' producto'+(items.length===1?'':'s');
+  if(miniTotal) miniTotal.textContent=fmt(currentTotal);
+  if (typeof renderBudgetHome === 'function') renderBudgetHome();
+}
+
+// ---------- Selector de categorías ----------
+function renderCatSelect() {
+  const select = document.getElementById('cat-select');
+  const current = select.value;
+  select.innerHTML = '';
+  Object.keys(categories).forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat; opt.textContent = cat;
+    select.appendChild(opt);
+  });
+  const optNew = document.createElement('option');
+  optNew.value = '__nueva__';
+  optNew.textContent = '+ Nueva categoría';
+  select.appendChild(optNew);
+  if (current && [...select.options].some(o => o.value === current)) select.value = current;
+}
+document.getElementById('cat-select').addEventListener('change', (e) => {
+  document.getElementById('new-cat-row').classList.toggle('show', e.target.value === '__nueva__');
+});
+
+// ---------- Administrar categorías ----------
+document.getElementById('manage-cats-link').addEventListener('click', () => {
+  const panel = document.getElementById('manage-cats-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  renderManageCats();
+});
+function renderManageCats() {
+  const panel = document.getElementById('manage-cats-panel');
+  panel.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'add-card';
+  card.innerHTML = '<p style="font-size:13px; font-weight:700; margin:0 0 10px;">Tus categorías</p>';
+  Object.keys(categories).forEach(cat => {
+    const inUse = items.some(i => i.category === cat) || savedLists.some(l => (l.items || []).some(i => i.category === cat));
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; align-items:center; gap:8px; padding:6px 0;';
+    row.innerHTML =
+      '<span style="width:22px;height:22px;border-radius:7px;background:' + categories[cat].color + ';display:flex;align-items:center;justify-content:center;color:white;font-size:12px;"><i class="ti ' + categories[cat].icon + '"></i></span>' +
+      '<span style="flex:1; font-size:14px;">' + cat + '</span>';
+    if (!inUse && !Object.prototype.hasOwnProperty.call(DEFAULT_CATEGORIES, cat)) {
+      const delBtn = document.createElement('button');
+      delBtn.className = 'cat-remove-x';
+      delBtn.innerHTML = '<i class="ti ti-x"></i>';
+      delBtn.setAttribute('aria-label', 'Quitar categoría ' + cat);
+      delBtn.addEventListener('click', () => {
+        delete categories[cat];
+        saveCategories();
+        renderCatSelect();
+        renderFilterCatSelect();
+        renderManageCats();
+      });
+      row.appendChild(delBtn);
+    } else {
+      const tag = document.createElement('span');
+      tag.style.cssText = 'font-size:11px; color:#B7C2B5;';
+      tag.textContent = 'en uso';
+      row.appendChild(tag);
+    }
+    card.appendChild(row);
+  });
+  panel.appendChild(card);
+}
+
+// ---------- Render lista actual ----------
+function render() {
+  const container = document.getElementById('list-container');
+  const empty = document.getElementById('empty-state');
+  const savePanel = document.getElementById('save-panel');
+  container.innerHTML = '';
+  empty.style.display = items.length === 0 ? 'block' : 'none';
+  savePanel.style.display = items.length === 0 ? 'none' : 'block';
+
+  const total = items.length;
+  const done = items.filter(i => i.checked).length;
+  document.getElementById('progress-text').textContent = done + '/' + total + ' comprados';
+  const totalPrice = items.reduce((sum, i) => sum + (i.price || 0) * i.qty, 0);
+  document.getElementById('total-value').textContent = fmt(totalPrice);
+
+  if (!document.getElementById('save-numero').value) {
+    document.getElementById('save-numero').value = getNextListNumber();
+  }
+  if (!document.getElementById('save-fecha').value) {
+    document.getElementById('save-fecha').value = todayStr();
+  }
+  if (document.getElementById('reminder-date') && !document.getElementById('reminder-date').value) {
+    const d=new Date(); d.setDate(d.getDate()+1); document.getElementById('reminder-date').value=d.toISOString().slice(0,10);
+  }
+
+  Object.keys(categories).forEach(cat => {
+    const catItems = items.filter(i => i.category === cat);
+    if (catItems.length === 0) return;
+    const meta = categories[cat];
+
+    const block = document.createElement('div');
+    block.className = 'cat-block';
+    const title = document.createElement('div');
+    title.className = 'cat-title';
+    title.innerHTML =
+      '<span class="cat-title-icon" style="background:' + meta.color + '"><i class="ti ' + meta.icon + '"></i></span>' +
+      '<span class="cat-title-name">' + cat + '</span>' +
+      '<span class="cat-title-count">(' + catItems.length + ')</span>';
+    block.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'product-grid';
+    catItems.forEach(item => {
+      const productCard = buildProductCard(item, meta);
+      if (productCard) grid.appendChild(productCard);
+    });
+    block.appendChild(grid);
+    container.appendChild(block);
+  });
+}
+
+function buildProductCard(item, meta) {
+  const card = document.createElement('div');
+  card.className = 'product-card' + (item.checked ? ' checked' : '');
+
+  const check = document.createElement('div');
+  check.className = 'product-check' + (item.checked ? ' on' : '');
+  check.innerHTML = item.checked ? '<i class="ti ti-check"></i>' : '';
+  check.addEventListener('click', () => toggleItem(item.id));
+
+  const iconCircle = document.createElement('div');
+  iconCircle.className = 'product-icon-circle';
+  iconCircle.style.background = meta.color;
+  iconCircle.innerHTML = '<i class="ti ' + meta.icon + '"></i>';
+
+  const name = document.createElement('p');
+  name.className = 'product-name' + (item.checked ? ' checked' : '');
+  name.textContent = item.name;
+
+  const price = document.createElement('p');
+  price.className = 'product-price' + (item.price ? '' : ' zero');
+  price.textContent = item.price ? fmt(item.price) + ' c/u' : 'Sin precio';
+
+  const qtyRow = document.createElement('div');
+  qtyRow.className = 'qty-row';
+  const minusBtn = document.createElement('button');
+  minusBtn.className = 'qty-btn-sm';
+  minusBtn.innerHTML = '<i class="ti ti-minus"></i>';
+  minusBtn.addEventListener('click', () => changeQty(item.id, -1));
+  const qtyVal = document.createElement('span');
+  qtyVal.className = 'qty-val-sm';
+  qtyVal.textContent = item.qty;
+  const plusBtn = document.createElement('button');
+  plusBtn.className = 'qty-btn-sm';
+  plusBtn.innerHTML = '<i class="ti ti-plus"></i>';
+  plusBtn.addEventListener('click', () => changeQty(item.id, 1));
+  qtyRow.appendChild(minusBtn); qtyRow.appendChild(qtyVal); qtyRow.appendChild(plusBtn);
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-link';
+  delBtn.innerHTML = '<i class="ti ti-trash" style="font-size:12px;"></i> quitar';
+  delBtn.addEventListener('click', () => deleteItem(item.id));
+
+  card.appendChild(check);
+  card.appendChild(iconCircle);
+  card.appendChild(name);
+  card.appendChild(price);
+  card.appendChild(qtyRow);
+  card.appendChild(delBtn);
+  return card;
+}
+
+// ---------- Acciones lista actual ----------
+function addItem() {
+  const input = document.getElementById('item-input');
+  const qtyInput = document.getElementById('qty-input');
+  const priceInput = document.getElementById('price-input');
+  const select = document.getElementById('cat-select');
+  const newCatInput = document.getElementById('new-cat-input');
+  const errorText = document.getElementById('error-text');
+  const name = input.value.trim();
+  const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+  const price = Math.max(0, parseFloat(priceInput.value) || 0);
+
+  if (!name) {
+    errorText.style.display = 'block';
+    input.style.borderColor = '#C0392B';
+    return;
+  }
+
+  let category = select.value;
+  if (category === '__nueva__') {
+    const newName = newCatInput.value.trim();
+    category = newName || 'Otros';
+    if (newName && !categories[category]) {
+      categories[category] = { icon: CUSTOM_ICON, color: nextColor() };
+      saveCategories();
+    }
+  }
+
+  errorText.style.display = 'none';
+  input.style.borderColor = '';
+
+  items.push({ id: Date.now().toString() + Math.random().toString(36).slice(2,6), name, category, qty, price, checked: false });
+  saveItems();
+
+  input.value = ''; qtyInput.value = 1; priceInput.value = '';
+  newCatInput.value = '';
+  document.getElementById('new-cat-row').classList.remove('show');
+  renderCatSelect();
+  renderFilterCatSelect();
+  render();
+  input.focus();
+}
+
+function changeQty(id, delta) {
+  const item = items.find(i => i.id === id);
+  if (item) item.qty = Math.max(1, item.qty + delta);
+  saveItems(); render();
+}
+function toggleItem(id) {
+  const item = items.find(i => i.id === id);
+  if (item) item.checked = !item.checked;
+  saveItems(); render();
+}
+function deleteItem(id) {
+  items = items.filter(i => i.id !== id);
+  saveItems(); render();
+}
+function clearChecked() {
+  items = items.filter(i => !i.checked);
+  saveItems(); render();
+}
+
+// ---------- Guardar lista en historial ----------
+function getNextListNumber() {
+  const nums = savedLists.map(l => parseInt(l.numero, 10)).filter(n => Number.isFinite(n));
+  return (nums.length ? Math.max(...nums) + 1 : 1).toString();
+}
+
+function saveList() {
+  if (items.length === 0) return;
+  const numero = document.getElementById('save-numero').value.trim() || getNextListNumber();
+  const fecha = document.getElementById('save-fecha').value || todayStr();
+  const totalPrice = items.reduce((sum, i) => sum + (i.price || 0) * i.qty, 0);
+  const reminderDate=document.getElementById('reminder-date')?.value || '';
+  const reminderLead=Number(document.getElementById('reminder-lead')?.value ?? 1);
+  const reminderTime=document.getElementById('reminder-time')?.value || '08:00';
+  const reminder=reminderDate?{targetDate:reminderDate,leadDays:reminderLead,time:reminderTime,remindedAt:''}:null;
+  savedLists.unshift({
+    id: Date.now().toString(),
+    numero: numero,
+    fecha: fecha,
+    items: JSON.parse(JSON.stringify(items)),
+    total: totalPrice,
+    inactive:false,
+    reminder: reminder
+  });
+  saveLists();
+  items = [];
+  saveItems();
+  document.getElementById('save-numero').value = '';
+  document.getElementById('save-fecha').value = '';
+  if(document.getElementById('reminder-date')) document.getElementById('reminder-date').value='';
+  if(document.getElementById('reminder-status')) document.getElementById('reminder-status').textContent='';
+  render();
+  renderHistory();
+  renderHome();
+  switchTab('historial');
+}
+
+// ---------- Historial ----------
+function renderFilterCatSelect() {
+  const sel = document.getElementById('filter-categoria');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Todas las categorías</option>';
+  Object.keys(categories).forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat; opt.textContent = cat;
+    sel.appendChild(opt);
+  });
+  sel.value = current;
+}
+
+let currentPeriod = 'dia';
+let selectedHistoryDate = todayStr();
+let pendingNumFilter = '';
+let pendingProductFilter = '';
+let historyOpenId = '';
+const periodLabels = { dia: 'Día', semana: 'Semana', mes: 'Mes', año: 'Año', todo: 'Todo el tiempo' };
+
+function parseDateOnly(fechaStr) {
+  if (!fechaStr) return null;
+  const parts = String(fechaStr).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+function getPeriodRange(period, baseDateStr) {
+  if (period === 'todo') return null;
+  const base = parseDateOnly(baseDateStr) || new Date();
+  base.setHours(0,0,0,0);
+
+  if (period === 'dia') {
+    return { start: new Date(base), end: new Date(base) };
+  }
+  if (period === 'semana') {
+    const day = base.getDay();
+    const mondayOffset = day === 0 ? -6 : 1 - day;
+    const start = new Date(base);
+    start.setDate(base.getDate() + mondayOffset);
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+    return { start, end };
+  }
+  if (period === 'mes') {
+    return {
+      start: new Date(base.getFullYear(), base.getMonth(), 1),
+      end: new Date(base.getFullYear(), base.getMonth() + 1, 0)
+    };
+  }
+  if (period === 'año') {
+    return {
+      start: new Date(base.getFullYear(), 0, 1),
+      end: new Date(base.getFullYear(), 11, 31)
+    };
+  }
+  return null;
+}
+
+function isInPeriod(fechaStr, period, baseDateStr = selectedHistoryDate) {
+  if (period === 'todo') return true;
+  const d = parseDateOnly(fechaStr);
+  const range = getPeriodRange(period, baseDateStr);
+  if (!d || !range) return false;
+  return d >= range.start && d <= range.end;
+}
+
+function periodHint() {
+  if (currentPeriod === 'todo') return 'Se mostrarán todas las listas guardadas.';
+  const range = getPeriodRange(currentPeriod, selectedHistoryDate);
+  const fmtDate = d => d.toLocaleDateString('es-CO');
+  if (currentPeriod === 'dia') return 'Se mostrará únicamente el día: ' + fmtDate(range.start) + '.';
+  if (currentPeriod === 'semana') return 'Se mostrará la semana: ' + fmtDate(range.start) + ' al ' + fmtDate(range.end) + '.';
+  if (currentPeriod === 'mes') return 'Se mostrará el mes de ' + range.start.toLocaleDateString('es-CO', {month:'long', year:'numeric'}) + '.';
+  return 'Se mostrará el año ' + range.start.getFullYear() + '.';
+}
+
+function updatePeriodControls() {
+  const dateInput = document.getElementById('filter-fecha');
+  dateInput.value = selectedHistoryDate;
+  dateInput.disabled = currentPeriod === 'todo';
+  document.getElementById('filter-hint').textContent = periodHint();
+}
+
+document.querySelectorAll('.period-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPeriod = btn.getAttribute('data-period');
+    updatePeriodControls();
+    renderHistory();
+  });
+});
+
+document.getElementById('filter-fecha').addEventListener('change', (e) => {
+  if (e.target.value) selectedHistoryDate = e.target.value;
+  updatePeriodControls();
+  renderHistory();
+});
+
+function getHistoryFilteredLists() {
+  const numFilter = pendingNumFilter;
+  const catFilter = document.getElementById('filter-categoria').value;
+  return savedLists.filter(l => {
+    if (numFilter && String(l.numero) !== numFilter) return false;
+    if (!isInPeriod(l.fecha, currentPeriod, selectedHistoryDate)) return false;
+    if (catFilter && !l.items.some(i => i.category === catFilter)) return false;
+    if (pendingProductFilter && !l.items.some(i => String(i.name||'').toLowerCase().includes(pendingProductFilter))) return false;
+    return true;
+  });
+}
+
+function renderHistTotals() {
+  const filtered = getHistoryFilteredLists();
+  const totalHist = filtered.reduce((s,l) => s + (Number(l.total) || 0), 0);
+  const activeLists = filtered.filter(l => !l.inactive);
+  const activeTotal = activeLists.reduce((s,l) => s + (Number(l.total) || 0), 0);
+
+  document.getElementById('hist-total-label').textContent =
+    currentPeriod === 'todo' ? 'Total histórico' : 'Total seleccionado';
+  document.getElementById('hist-total-value').textContent = fmt(totalHist);
+  document.getElementById('hist-total-active').textContent = fmt(activeTotal);
+  document.getElementById('hist-count-value').textContent =
+    filtered.length + (filtered.length === 1 ? ' lista' : ' listas');
+  document.getElementById('hist-stat-activas').textContent = activeLists.length;
+  document.getElementById('hist-stat-periodo').textContent = fmt(totalHist);
+  document.getElementById('hist-stat-periodo-label').textContent = periodLabels[currentPeriod];
+}
+
+function renderHistory() {
+  const container = document.getElementById('history-container');
+  const empty = document.getElementById('history-empty');
+  const filtered = getHistoryFilteredLists();
+  renderHistTotals();
+
+  container.innerHTML = '';
+  empty.style.display = filtered.length === 0 ? 'block' : 'none';
+
+  filtered.forEach(list => {
+    const card = document.createElement('div');
+    card.className = 'list-card' + (list.inactive ? ' inactive' : '');
+    card.id = 'history-list-' + list.id;
+
+    const head = document.createElement('div');
+    head.className = 'list-card-head';
+    const catNames = [...new Set(list.items.map(i => i.category))].join(' · ');
+    head.innerHTML =
+      '<div><div class="list-card-title">Lista #' + list.numero + '</div><div class="list-card-date">' + list.fecha + '</div><div style="font-size:12px; color:#4C9A6A; font-weight:600; margin-top:2px;">' + catNames + '</div></div>' +
+      '<div class="list-card-total">' + fmt(list.total) + '</div>';
+    head.addEventListener('click', () => { body.classList.toggle('open'); });
+
+    const body = document.createElement('div');
+    body.className = 'list-card-body' + (historyOpenId === list.id ? ' open' : '');
+
+    function recalcList() {
+      list.total = list.items.reduce((s,i) => s + (i.price||0) * i.qty, 0);
+      saveLists();
+      head.querySelector('.list-card-total').textContent = fmt(list.total);
+      renderHistTotals();
+    }
+
+    function buildItemRow(item, catBlock) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:0.5px solid #EEF2ED;';
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.value = item.name;
+      nameInput.style.cssText = 'flex:1; font-size:13px; padding:6px 8px; min-width:0;';
+      nameInput.addEventListener('change', () => { item.name = nameInput.value.trim() || item.name; saveLists(); });
+
+      const qtyBtns = document.createElement('div');
+      qtyBtns.style.cssText = 'display:flex; align-items:center; gap:2px; flex-shrink:0;';
+      const minus = document.createElement('button');
+      minus.textContent = '−';
+      minus.style.cssText = 'width:22px; height:22px; border:1px solid #E1E8DF; background:#FAFBF9; border-radius:6px; font-size:13px; cursor:pointer;';
+      minus.addEventListener('click', () => { item.qty = Math.max(1, item.qty-1); qtyLabel.textContent = item.qty; recalcList(); });
+      const qtyLabel = document.createElement('span');
+      qtyLabel.style.cssText = 'font-size:12px; min-width:16px; text-align:center;';
+      qtyLabel.textContent = item.qty;
+      const plus = document.createElement('button');
+      plus.textContent = '+';
+      plus.style.cssText = 'width:22px; height:22px; border:1px solid #E1E8DF; background:#FAFBF9; border-radius:6px; font-size:13px; cursor:pointer;';
+      plus.addEventListener('click', () => { item.qty += 1; qtyLabel.textContent = item.qty; recalcList(); });
+      qtyBtns.appendChild(minus); qtyBtns.appendChild(qtyLabel); qtyBtns.appendChild(plus);
+
+      const priceInput = document.createElement('input');
+      priceInput.type = 'number';
+      priceInput.value = item.price || 0;
+      priceInput.style.cssText = 'width:78px; font-size:12px; padding:6px 8px; flex-shrink:0;';
+      priceInput.addEventListener('change', () => { item.price = Math.max(0, parseFloat(priceInput.value) || 0); recalcList(); });
+
+      const delItemBtn = document.createElement('button');
+      delItemBtn.innerHTML = '<i class="ti ti-trash" style="font-size:12px;"></i> eliminar producto';
+      delItemBtn.setAttribute('aria-label', 'Eliminar producto ' + item.name);
+      delItemBtn.title = 'Eliminar producto';
+      delItemBtn.style.cssText = 'height:28px; padding:0 8px; border:1px solid #F0D5D1; background:#FFF8F7; color:#C0392B; border-radius:7px; font-size:11px; cursor:pointer; flex-shrink:0; white-space:nowrap;';
+      delItemBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!confirm('¿Quieres eliminar el producto "' + item.name.replace(/"/g, '\\"') + '"?')) return;
+        list.items = list.items.filter(i => i.id !== item.id);
+        if (list.items.length === 0) {
+          savedLists = savedLists.filter(l => l.id !== list.id);
+          saveLists();
+          renderHistory();
+          renderHome();
+        } else {
+          recalcList();
+          renderHistory();
+        }
+      });
+
+      row.appendChild(nameInput);
+      row.appendChild(qtyBtns);
+      row.appendChild(priceInput);
+      row.appendChild(delItemBtn);
+      catBlock.appendChild(row);
+    }
+
+    function buildCatBlock(cat, catItems) {
+      const catBlock = document.createElement('div');
+      catBlock.style.cssText = 'margin-bottom:10px;';
+      const catHead = document.createElement('div');
+      catHead.className = 'hist-cat-head';
+      catHead.innerHTML = '<p style="font-size:12px; font-weight:700; color:#4C9A6A; margin:8px 0 6px;">' + cat + '</p>';
+
+      const addLink = document.createElement('span');
+      addLink.className = 'cat-add-link';
+      addLink.innerHTML = '<i class="ti ti-plus" style="font-size:11px;"></i> agregar producto';
+      addLink.addEventListener('click', () => {
+        const newItem = { id: Date.now().toString() + Math.random().toString(36).slice(2,5), name: 'Nuevo producto', category: cat, qty: 1, price: 0, checked: false };
+        list.items.push(newItem);
+        recalcList();
+        renderHistory();
+      });
+
+      const delCatLink = document.createElement('span');
+      delCatLink.className = 'cat-del-link';
+      delCatLink.textContent = 'quitar categoría';
+      delCatLink.addEventListener('click', () => {
+        list.items = list.items.filter(i => i.category !== cat);
+        if (list.items.length === 0) {
+          savedLists = savedLists.filter(l => l.id !== list.id);
+          saveLists();
+          renderHistory();
+          renderHome();
+        } else {
+          recalcList();
+          renderHistory();
+        }
+      });
+
+      catHead.appendChild(addLink);
+      catHead.appendChild(delCatLink);
+      catBlock.appendChild(catHead);
+      catItems.forEach(item => buildItemRow(item, catBlock));
+      return catBlock;
+    }
+
+    const catGroups = {};
+    list.items.forEach(i => { (catGroups[i.category] = catGroups[i.category] || []).push(i); });
+    Object.keys(catGroups).forEach(cat => body.appendChild(buildCatBlock(cat, catGroups[cat])));
+
+    const addCatRow = document.createElement('div');
+    addCatRow.style.cssText = 'display:flex; gap:6px; margin-top:10px;';
+    const newCatNameInput = document.createElement('input');
+    newCatNameInput.type = 'text';
+    newCatNameInput.placeholder = 'Nueva categoría en esta lista';
+    newCatNameInput.style.cssText = 'flex:1; font-size:12px; padding:6px 8px;';
+    const addCatBtn = document.createElement('button');
+    addCatBtn.textContent = '+';
+    addCatBtn.style.cssText = 'width:30px; border:none; background:#2F7A4F; color:white; border-radius:8px; font-size:16px; cursor:pointer;';
+    addCatBtn.addEventListener('click', () => {
+      const name = newCatNameInput.value.trim();
+      if (!name) return;
+      if (!categories[name]) { categories[name] = { icon: CUSTOM_ICON, color: nextColor() }; saveCategories(); renderFilterCatSelect(); }
+      list.items.push({ id: Date.now().toString() + Math.random().toString(36).slice(2,5), name: 'Nuevo producto', category: name, qty: 1, price: 0, checked: false });
+      recalcList();
+      renderHistory();
+    });
+    addCatRow.appendChild(newCatNameInput);
+    addCatRow.appendChild(addCatBtn);
+    body.appendChild(addCatRow);
+
+    const actionsRow = document.createElement('div');
+    actionsRow.style.cssText = 'margin-top:10px;';
+    const delBtn = document.createElement('button');
+    delBtn.className = 'list-del-btn';
+    delBtn.innerHTML = '<i class="ti ti-trash"></i> eliminar lista completa';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      savedLists = savedLists.filter(l => l.id !== list.id);
+      saveLists();
+      renderHistory();
+      renderHome();
+    });
+    const duplicateBtn = document.createElement('button');
+    duplicateBtn.className = 'list-duplicate-btn';
+    duplicateBtn.innerHTML = '<i class="ti ti-copy"></i> duplicar lista';
+    duplicateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const newNumber = getNextListNumber();
+      const duplicatedItems = JSON.parse(JSON.stringify(list.items)).map(item => ({
+        ...item,
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 8),
+        checked: false
+      }));
+      savedLists.unshift({
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 8),
+        numero: newNumber,
+        fecha: todayStr(),
+        items: duplicatedItems,
+        total: duplicatedItems.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0),
+        inactive: false
+      });
+      saveLists();
+      renderHistory();
+      renderHome();
+    });
+
+    const inactiveBtn = document.createElement('button');
+    inactiveBtn.className = 'list-inactive-btn';
+    inactiveBtn.innerHTML = list.inactive ? '<i class="ti ti-check"></i> marcar activa' : '<i class="ti ti-circle-minus"></i> marcar inactiva';
+    inactiveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      list.inactive = !list.inactive;
+      saveLists();
+      renderHistory();
+      renderHistTotals();
+    });
+    actionsRow.appendChild(delBtn);
+    actionsRow.appendChild(duplicateBtn);
+    actionsRow.appendChild(inactiveBtn);
+    body.appendChild(actionsRow);
+
+    card.appendChild(head);
+    card.appendChild(body);
+    container.appendChild(card);
+  });
+}
+
+document.getElementById('filter-accept-btn').addEventListener('click', () => {
+  pendingNumFilter = document.getElementById('filter-numero').value.trim();
+  renderHistory();
+});
+document.getElementById('filter-numero').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('filter-accept-btn').click();
+  }
+});
+document.getElementById('filter-categoria').addEventListener('change', renderHistory);
+document.getElementById('filter-producto-btn').addEventListener('click',()=>{pendingProductFilter=document.getElementById('filter-producto').value.trim().toLowerCase();renderHistory();});
+document.getElementById('filter-producto').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('filter-producto-btn').click();}});
+
+updatePeriodControls();
+
+
+
+// ---------- Herramientas avanzadas ----------
+const BUDGET_KEY = 'mlm_presupuesto_mensual_v1';
+function openTool(title, html) { document.getElementById('tool-modal-title').textContent=title; document.getElementById('tool-modal-content').innerHTML=html; document.getElementById('tool-modal').classList.add('show'); }
+function closeTool(){ document.getElementById('tool-modal').classList.remove('show'); }
+document.getElementById('tool-modal-close').addEventListener('click',closeTool);
+document.getElementById('tool-modal').addEventListener('click',e=>{if(e.target.id==='tool-modal')closeTool();});
+function monthKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function monthTotal(key){return savedLists.filter(l=>String(l.fecha||'').slice(0,7)===key).reduce((s,l)=>s+(Number(l.total)||0),0);}
+function categoryTotals(key){const map={}; savedLists.filter(l=>!key||String(l.fecha||'').slice(0,7)===key).forEach(l=>(l.items||[]).forEach(i=>{map[i.category]=(map[i.category]||0)+(Number(i.price)||0)*(Number(i.qty)||0);}));return map;}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function renderBudgetHome(){const box=document.getElementById('home-budget-box'); if(!box)return; const budget=Number(localStorage.getItem(storageKey(BUDGET_KEY))||0), spent=monthTotal(monthKey()); if(!budget){box.innerHTML='<b>Presupuesto mensual:</b> aún no configurado. Puedes establecerlo desde Herramientas → Presupuesto.';return;} const rem=budget-spent; box.innerHTML='<div class="budget-line"><span>Presupuesto</span><b>'+fmt(budget)+'</b></div><div class="budget-line"><span>Gastado este mes</span><b>'+fmt(spent)+'</b></div><div class="budget-line"><span>'+ (rem>=0?'Disponible':'Excedido')+'</span><b>'+fmt(Math.abs(rem))+'</b></div>';}
+function openBudget(){
+  const current=Number(localStorage.getItem(storageKey(BUDGET_KEY))||0);
+  openTool('Presupuesto mensual',
+    '<div class="tool-section">'+
+    '<h3>Define cuánto quieres gastar este mes</h3>'+
+    '<p class="tool-muted">La aplicación comparará este valor con el total de tus listas guardadas del mes actual.</p>'+
+    '<label for="budget-input">Presupuesto mensual</label>'+
+    '<input class="tool-input" id="budget-input" type="number" min="0" step="1000" placeholder="Ej: 600000" value="'+(current||'')+'">'+
+    '<div id="budget-preview" class="budget-box"></div>'+
+    '<button class="tool-primary" id="budget-save">Guardar presupuesto</button>'+
+    '<button class="tool-secondary" id="budget-clear" style="margin-top:7px;">Quitar presupuesto</button>'+
+    '</div>'
+  );
+  const input=document.getElementById('budget-input');
+  const preview=document.getElementById('budget-preview');
+  function draw(){
+    const budget=Number(input.value||0), spent=monthTotal(monthKey()), rem=budget-spent;
+    preview.innerHTML=budget
+      ? '<div class="budget-line"><span>Presupuesto</span><b>'+fmt(budget)+'</b></div><div class="budget-line"><span>Gastado</span><b>'+fmt(spent)+'</b></div><div class="budget-line"><span>'+(rem>=0?'Disponible':'Excedido')+'</span><b>'+fmt(Math.abs(rem))+'</b></div>'
+      : '<span class="tool-muted">Escribe un valor para ver el cálculo.</span>';
+  }
+  input.addEventListener('input',draw);
+  document.getElementById('budget-save').addEventListener('click',()=>{
+    const value=Number(input.value||0);
+    if(value<=0){alert('Escribe un presupuesto mayor que cero.');return;}
+    localStorage.setItem(storageKey(BUDGET_KEY),String(value)); persistAll();
+    renderBudgetHome();
+    closeTool();
+  });
+  document.getElementById('budget-clear').addEventListener('click',()=>{
+    localStorage.removeItem(storageKey(BUDGET_KEY)); persistAll();
+    renderBudgetHome();
+    closeTool();
+  });
+  draw();
+}
+function openResumen(){const key=monthKey(), total=monthTotal(key), cats=categoryTotals(key); const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>'<div class="tool-row"><span>'+esc(c)+'</span><b>'+fmt(v)+'</b></div>').join('')||'<div class="tool-muted">No hay compras guardadas este mes.</div>'; openTool('Resumen de gastos','<div class="tool-section"><h3>Este mes</h3><div style="font-size:25px;font-weight:800;color:#1F5C3A;">'+fmt(total)+'</div><div class="tool-muted">'+savedLists.filter(l=>String(l.fecha||'').slice(0,7)===key).length+' listas guardadas</div></div><div class="tool-section"><h3>Gasto por categoría</h3>'+rows+'</div>');}
+function openComparar(){const d=new Date(), cur=monthKey(d), prev=monthKey(new Date(d.getFullYear(),d.getMonth()-1,1)), a=monthTotal(cur),b=monthTotal(prev), diff=a-b, pct=b?((diff/b)*100):0; openTool('Comparar compras','<div class="tool-section"><h3>Mes actual</h3><div class="tool-row"><span>'+cur+'</span><b>'+fmt(a)+'</b></div><h3 style="margin-top:12px">Mes anterior</h3><div class="tool-row"><span>'+prev+'</span><b>'+fmt(b)+'</b></div></div><div class="tool-section"><h3>Resultado</h3><div class="tool-row"><span>'+ (diff>=0?'Gastaste más':'Gastaste menos')+'</span><b>'+fmt(Math.abs(diff))+'</b></div><div class="tool-muted">'+(b?(diff>=0?'Aumento':'Disminución')+' del '+Math.abs(pct).toFixed(1)+'%.':'No hay datos del mes anterior para comparar.')+'</div></div>');}
+function productStats(){const map={}; savedLists.forEach(l=>(l.items||[]).forEach(i=>{const k=i.name.trim().toLowerCase();if(!k)return;if(!map[k])map[k]={name:i.name,count:0,qty:0,prices:[]};map[k].count++;map[k].qty+=Number(i.qty)||0;if(Number(i.price)>0)map[k].prices.push(Number(i.price));}));return Object.values(map).sort((a,b)=>b.count-a.count||b.qty-a.qty);}
+function getProductOccurrences(name){
+  const q=String(name||'').trim().toLowerCase();
+  const out=[];
+  savedLists.forEach(l=>(l.items||[]).forEach(i=>{if(i.name.trim().toLowerCase()===q) out.push({list:l,item:i});}));
+  return out;
+}
+function addQuickProduct(name, price){
+  const stats=productStats().find(x=>x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
+  const sourcePrice=Number(price)||Number(stats?.prices?.[stats.prices.length-1])||0;
+  let category='Otros';
+  const occ=getProductOccurrences(name);
+  if(occ.length && occ[occ.length-1].item.category) category=occ[occ.length-1].item.category;
+  if(!categories[category]) category='Otros';
+  items.push({id:Date.now().toString()+Math.random().toString(36).slice(2,7),name:String(name),category,qty:1,price:sourcePrice,checked:false});
+  saveItems(); render();
+}
+function renderQuickPanel(type){
+  const panel=document.getElementById('quick-panel');
+  document.querySelectorAll('.quick-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById(type==='frecuentes'?'quick-frecuentes':type==='recurrentes'?'quick-recurrentes':'quick-precios');
+  if(btn) btn.classList.add('active');
+  const stats=productStats();
+  let data=[];
+  if(type==='frecuentes') data=stats.slice(0,15);
+  if(type==='recurrentes') data=stats.filter(x=>x.count>=2).slice(0,15);
+  if(type==='precios') data=stats.filter(x=>x.prices.length).slice(0,15);
+  if(!data.length){panel.innerHTML='<div class="quick-empty">Todavía no hay suficiente historial. Guarda algunas listas y aquí aparecerán sugerencias.</div>';return;}
+  panel.innerHTML=data.map(x=>{
+    const last=x.prices.length?x.prices[x.prices.length-1]:0;
+    const prev=x.prices.length>1?x.prices[x.prices.length-2]:null;
+    const diff=prev===null?null:last-prev;
+    let detail=type==='recurrentes'?'Comprado en '+x.count+' listas':type==='frecuentes'?'Comprado en '+x.count+' listas · '+x.qty+' unidades':'Anterior: '+(prev===null?'—':fmt(prev))+' · Actual: '+fmt(last);
+    if(type==='precios' && diff!==null) detail += ' · '+(diff>0?'▲ ':diff<0?'▼ ':'= ')+fmt(Math.abs(diff));
+    return '<div class="quick-item"><span><b>'+esc(x.name)+'</b><div class="tool-muted">'+detail+'</div></span><button class="quick-add" data-quick-name="'+esc(x.name)+'" data-quick-price="'+last+'">Agregar</button></div>';
+  }).join('');
+  panel.querySelectorAll('[data-quick-name]').forEach(b=>b.addEventListener('click',()=>{addQuickProduct(b.dataset.quickName,Number(b.dataset.quickPrice)); b.textContent='Agregado ✓'; setTimeout(()=>b.textContent='Agregar',700);}));
+}
+function openFrecuentes(){closeTool();switchTab('actual');renderQuickPanel('frecuentes');document.getElementById('quick-panel')?.scrollIntoView({behavior:'smooth',block:'center'});}
+function openRecurrentes(){closeTool();switchTab('actual');renderQuickPanel('recurrentes');document.getElementById('quick-panel')?.scrollIntoView({behavior:'smooth',block:'center'});}
+function openPrecios(){closeTool();switchTab('actual');renderQuickPanel('precios');document.getElementById('quick-panel')?.scrollIntoView({behavior:'smooth',block:'center'});}
+function openShopping(){
+  const activeSaved=savedLists.filter(l=>!l.inactive);
+  const options=['<option value="current">Lista actual'+(items.length?' ('+items.length+' productos)':'')+'</option>'].concat(activeSaved.map(l=>'<option value="saved:'+esc(l.id)+'">Lista #'+esc(l.numero)+' · '+esc(l.fecha)+'</option>')).join('');
+  const html='<div class="tool-section"><h3>¿Qué lista quieres usar?</h3><select id="shopping-source" class="shopping-select">'+options+'</select><div id="shopping-body"></div></div>';
+  openTool('Modo comprando',html);
+  const source=document.getElementById('shopping-source');
+  function draw(){
+    const val=source.value;
+    let listObj=null, arr=items, isCurrent=val==='current';
+    if(!isCurrent){listObj=savedLists.find(l=>l.id===val.slice(6)); arr=listObj?listObj.items:[];}
+    const total=arr.reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0);
+    const done=arr.filter(i=>i.checked).length;
+    document.getElementById('shopping-body').innerHTML='<div style="font-weight:800;color:#1F5C3A;margin-bottom:7px;">'+fmt(total)+' · '+done+'/'+arr.length+' comprados</div>'+
+      (arr.length?arr.map(i=>'<label class="shopping-item '+(i.checked?'done':'')+'"><input type="checkbox" data-shop-id="'+esc(i.id)+'" '+(i.checked?'checked':'')+'><span style="flex:1"><b>'+esc(i.name)+'</b><div class="tool-muted">'+esc(i.category)+' · '+i.qty+' × '+fmt(i.price||0)+'</div></span><b>'+fmt((i.price||0)*(i.qty||0))+'</b></label>').join(''):'<div class="quick-empty">Esta lista no tiene productos.</div>')+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;"><button class="tool-secondary" id="shopping-clear">Quitar comprados</button><button class="tool-primary" id="shopping-finish">Finalizar compra</button></div>';
+    document.querySelectorAll('[data-shop-id]').forEach(c=>c.addEventListener('change',()=>{const it=arr.find(i=>i.id===c.dataset.shopId);if(it){it.checked=c.checked;if(isCurrent)saveItems();else saveLists();draw();}}));
+    document.getElementById('shopping-clear').addEventListener('click',()=>{arr=arr.filter(i=>!i.checked);if(isCurrent){items=arr;saveItems();}else{listObj.items=arr;listObj.total=arr.reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0);saveLists();}draw();render();renderHistory();});
+    document.getElementById('shopping-finish').addEventListener('click',()=>{if(!isCurrent&&listObj){listObj.inactive=true;saveLists();renderHistory();renderHome();}closeTool();});
+  }
+  source.addEventListener('change',draw); draw();
+}
+function openBuscar(){
+  openTool('Buscar en historial','<input class="tool-input" id="hist-search" placeholder="Ej: arroz, pollo, frutas..."> <div id="hist-results"></div>');
+  const inp=document.getElementById('hist-search'),res=document.getElementById('hist-results');
+  function go(){const q=inp.value.trim().toLowerCase();if(!q){res.innerHTML='<div class="tool-muted">Escribe un producto o categoría.</div>';return;}const found=[];savedLists.forEach(l=>(l.items||[]).forEach(i=>{if(i.name.toLowerCase().includes(q)||String(i.category).toLowerCase().includes(q))found.push({l,i});}));res.innerHTML=found.length?found.slice(0,50).map(x=>'<div class="quick-item"><span><b>'+esc(x.i.name)+'</b><div class="tool-muted">Lista #'+esc(x.l.numero)+' · '+esc(x.l.fecha)+' · '+esc(x.i.category)+' · '+fmt((Number(x.i.price)||0)*(Number(x.i.qty)||0))+'</div></span><button class="history-link-btn" data-open-list="'+esc(x.l.id)+'">Ver lista</button></div>').join(''):'<div class="quick-empty">No encontramos coincidencias.</div>';res.querySelectorAll('[data-open-list]').forEach(b=>b.addEventListener('click',()=>openHistoryListById(b.dataset.openList)));}
+  inp.addEventListener('input',go);go();
+}
+function openHistoryListById(id){closeTool();historyOpenId=id;currentPeriod='todo';document.querySelectorAll('.period-btn').forEach(b=>b.classList.toggle('active',b.dataset.period==='todo'));pendingNumFilter='';document.getElementById('filter-numero').value='';updatePeriodControls();switchTab('historial');setTimeout(()=>{const el=document.getElementById('history-list-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});const body=el.querySelector('.list-card-body');if(body)body.classList.add('open');}},120);}
+function exportJSON(){const data={version:1,exportado:new Date().toISOString(),categories,items,savedLists};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});downloadBlob(blob,'mi-lista-de-mercado-copia.json');}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function exportCSV(){let rows=[['Lista','Fecha','Categoría','Producto','Cantidad','Precio unitario','Total producto','Estado']];savedLists.forEach(l=>(l.items||[]).forEach(i=>rows.push([l.numero,l.fecha,i.category,i.name,i.qty,i.price,(Number(i.qty)||0)*(Number(i.price)||0),i.checked?'Comprado':'Pendiente'])));const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'mi-lista-de-mercado-historial.csv');}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+function openExport(){openTool('Exportar datos','<div class="tool-section"><h3>Copia completa</h3><p class="tool-muted">Guarda productos, categorías y listas en un archivo que podrás conservar como respaldo.</p><button class="tool-primary" id="export-json">Descargar copia JSON</button></div><div class="tool-section"><h3>Historial para Excel</h3><p class="tool-muted">Descarga el historial en CSV y ábrelo con Excel o una hoja de cálculo.</p><button class="tool-secondary" id="export-csv">Descargar CSV</button></div>');document.getElementById('export-json').addEventListener('click',exportJSON);document.getElementById('export-csv').addEventListener('click',exportCSV);}
+[
+  ['tool-resumen',openResumen],
+  ['tool-comparar',openComparar],
+  ['tool-frecuentes',openFrecuentes],
+  ['tool-precios',openPrecios],
+  ['tool-presupuesto',openBudget],
+  ['tool-comprando',openShopping],
+  ['tool-recurrentes',openRecurrentes],
+  ['tool-buscar',openBuscar],
+  ['tool-exportar',openExport]
+].forEach(([id,fn])=>{const el=document.getElementById(id);if(el&&typeof fn==='function')el.addEventListener('click',fn);});
+[
+  ['quick-frecuentes','frecuentes'],
+  ['quick-recurrentes','recurrentes'],
+  ['quick-precios','precios']
+].forEach(([id,type])=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>renderQuickPanel(type));});
+
+// ---------- Recordatorios locales ----------
+function reminderDateTime(rem){
+  if(!rem||!rem.targetDate)return null;
+  const parts=rem.targetDate.split('-').map(Number);
+  const t=(rem.time||'08:00').split(':').map(Number);
+  const d=new Date(parts[0],parts[1]-1,parts[2],t[0]||8,t[1]||0,0,0);
+  d.setDate(d.getDate()-Number(rem.leadDays||0));
+  return d;
+}
+function reminderText(rem){const d=reminderDateTime(rem);if(!d)return '';return 'Te recordamos tu compra para '+new Date(rem.targetDate+'T12:00:00').toLocaleDateString('es-CO')+'.';}
+function beepReminder(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.7);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.75);}catch(e){}}
+async function checkReminders(){
+  let changed=false;
+  for(const l of savedLists){if(!l.reminder||l.reminder.remindedAt)continue;const when=reminderDateTime(l.reminder);if(when&&when<=new Date()){
+    const msg=reminderText(l.reminder);
+    if('Notification' in window){try{if(Notification.permission==='granted')new Notification('Mi lista de mercado',{body:msg,icon:'icon-192.png'});}catch(e){}}
+    beepReminder(); l.reminder.remindedAt=new Date().toISOString(); changed=true;
+  }}
+  if(changed){saveLists();renderHistory();}
+}
+async function requestReminderPermission(){if(!('Notification' in window))return false;if(Notification.permission==='granted')return true;try{return (await Notification.requestPermission())==='granted';}catch(e){return false;}}
+document.getElementById('reminder-btn').addEventListener('click',async()=>{const d=document.getElementById('reminder-date').value;if(!d){document.getElementById('reminder-status').textContent='Selecciona primero el día en que vas a mercar.';return;}const ok=await requestReminderPermission();document.getElementById('reminder-status').textContent=ok?'Notificación activada. El recordatorio se revisará cuando la app esté abierta.':'Recordatorio guardado. Para recibir la notificación en esta versión, abre la app al menos una vez antes de la hora indicada.';});
+setInterval(checkReminders,60000);
+// ---------- Listeners generales ----------
+document.getElementById('item-input').addEventListener('input', () => {
+  document.getElementById('error-text').style.display = 'none';
+  document.getElementById('item-input').style.borderColor = '';
+});
+document.getElementById('add-btn').addEventListener('click', addItem);
+document.getElementById('qty-minus').addEventListener('click',()=>{const q=document.getElementById('qty-input');q.value=Math.max(1,(parseInt(q.value)||1)-1);});
+document.getElementById('qty-plus').addEventListener('click',()=>{const q=document.getElementById('qty-input');q.value=Math.max(1,(parseInt(q.value)||1)+1);});
+document.getElementById('item-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addItem(); } });
+document.getElementById('clear-checked-btn').addEventListener('click', clearChecked);
+document.getElementById('save-list-btn').addEventListener('click', saveList);
+
+
+// Accesos rápidos del inicio
+[['home-quick-add',()=>switchTab('actual')],['home-quick-fav',openFrecuentes],['home-quick-repeat',openRecurrentes],['home-quick-buy',openShopping],['home-summary-link',openResumen]].forEach(([id,fn])=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);});
+document.getElementById('home-reminder-info')?.addEventListener('click',()=>switchTab('actual'));
+document.getElementById('home-go-actual')?.addEventListener('click',()=>switchTab('actual'));
+
+setupAuth();
+loadAll();
+renderBudgetHome();
+checkReminders();
+setInterval(updateGreeting,60000);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js'); });
+}
+</script>
+
+</body>
+</html>

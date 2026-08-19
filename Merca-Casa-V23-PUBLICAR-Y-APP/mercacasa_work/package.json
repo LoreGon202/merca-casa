@@ -1,0 +1,6 @@
+{
+  "name": "merca-casa",
+  "version": "22.0.0",
+  "private": true,
+  "scripts": {"start":"node server.js"}
+}
